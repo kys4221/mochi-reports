@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🐾 @mochi_briefing 모찌 심화 리포트 아카이브" />
+  <meta property="og:description" content="매일 오전·저녁 2030 직장인과 초보 투자자를 위해 모찌가 3분 컷으로 정리하는 심화 경제 리포트 모음이에요." />
+  <meta property="og:image" content="./assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 아카이브 | @mochi_briefing</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #6E5D5F;
+      --text-muted: #9C8B8D;
+      --accent-brown: #6B4423;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 6px 20px rgba(107, 68, 35, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-cream); color: var(--text-main);
+      line-height: 1.6; word-break: keep-all; padding: 20px 16px 48px;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(145deg, #FFF9E6 0%, #FFFFFF 100%);
+      border: 1.5px solid #F5E4B8; border-radius: 24px; padding: 22px 20px;
+      margin-bottom: 18px; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E; flex-shrink: 0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h1 { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; color: var(--text-sub); }
+    .list { display: flex; flex-direction: column; gap: 14px; }
+    .archive-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card-bg); border: 1.5px solid var(--border-soft);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .archive-card:active { transform: scale(0.99); border-color: #F3DC9B; }
+    .archive-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-sub); font-weight: 600; margin-bottom: 8px; }
+    .archive-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); line-height: 1.4; margin-bottom: 8px; }
+    .archive-summary { font-size: 13.8px; color: var(--text-sub); line-height: 1.5; margin-bottom: 12px; }
+    .archive-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11.5px; font-weight: 700; color: var(--accent-brown); background: var(--bg-soft-yellow); padding: 3px 9px; border-radius: 999px; }
+    .read-more { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--accent-brown); }
+    .footer {
+      margin-top: 24px; text-align: center; background: var(--bg-soft-yellow);
+      border: 1.5px solid #F3DC9B; border-radius: 20px; padding: 18px;
+    }
+    .insta-btn {
+      display: inline-block; margin-top: 10px; background: var(--text-main); color: #FFFFFF;
+      text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+    }
+    .disclaimer { margin-top: 14px; font-size: 11.5px; color: var(--text-muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="avatar">
+        <img src="./assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+      </div>
+      <div>
+        <h1>🐾 모찌 심화 리포트</h1>
+        <p>매일 오전·저녁 1분 브리핑의 핵심만 깊게 정리한 DM 리포트 아카이브예요.</p>
+      </div>
+    </header>
+    <main class="list">
+      <a class="archive-card" href="./reports/2026-12-26-am-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 오전</span>    <span class="archive-src">📰 이데일리</span>  </div>  <h2 class="archive-title">🚗 삼성전자 쉴 때 혼자 달렸다! 현대차그룹 시총 56조 원 급증의 비밀</h2>  <p class="archive-summary">삼성전자·SK하이닉스 등 반도체 대형주가 숨 고르기에 들어간 사이, 현대차그룹주가 새로운 코스피 주도주로 부상했어요.</p>  <div class="archive-foot"><span class="tag">#국내_증시</span><span class="tag">#AI_로봇</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-26-am-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 오전</span>    <span class="archive-src">📰 조선일보</span>  </div>  <h2 class="archive-title">🤖 글로벌 휴머노이드 97% 쥔 중국, 로봇 핵심 기술 수출까지 막았다!</h2>  <p class="archive-summary">중국이 국가 안보(군사용 전용 방지)를 명분으로 로봇 핵심 소프트웨어와 정밀 구동 기술 10여 종의 해외 수출을 허가제(사실상 통제)로 묶었어요.</p>  <div class="archive-foot"><span class="tag">#글로벌_공급망</span><span class="tag">#로봇_기술통제</span><span class="read-more">읽기 👉</span></div></a>
+    </main>
+    <footer class="footer">
+      <div style="font-size:14.5px;font-weight:800;color:#6B4423;">매일 1분 경제 브리핑은 @mochi_briefing 🐶✨</div>
+      <a class="insta-btn" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">인스타그램 바로가기</a>
+    </footer>
+    <p class="disclaimer">※ 본 리포트는 정보 제공 목적이며 최종 투자 판단과 책임은 본인에게 있어요! 🐾</p>
+  </div>
+</body>
+</html>
