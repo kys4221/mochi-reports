@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 네이버클라우드 공공 해킹 비상, 클라우드 보안에 적색경보 켜졌어요" />
+  <meta property="og:description" content="네이버클라우드 공공기관용 서비스에서 사이버 침해사고가 발생해 일부 고객사의 관리자 정보가 유출되었어요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 네이버클라우드 공공 해킹 비상, 클라우드 보안에 적색경보 켜졌어요</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF0F0;
+      --bg-soft-green: #EEF9F2;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #6E5D5F;
+      --text-muted: #9C8B8D;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #FF7B7B;
+      --accent-green: #2E9B63;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 6px 20px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.68;
+      word-break: keep-all;
+      padding: 0 16px 48px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(145deg, #FFF9E6 0%, #FFFFFF 100%);
+      border: 1.5px solid #F5E4B8;
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .hero-greeting strong {
+      color: var(--text-main);
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2B1B1D;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 58%, #FFE999 58%);
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    /* 1. 3줄 결론 리스트 */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    /* 3. 모찌의 초간단 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 4. 긍정 vs 부정 박스 */
+    .impact-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: var(--bg-soft-green);
+      border: 1px solid #CBEBD8;
+    }
+
+    .impact-box.neg {
+      background: var(--bg-soft-pink);
+      border: 1px solid #F9D2D2;
+    }
+
+    .impact-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .impact-box.pos .impact-title { color: #1E7A4B; }
+    .impact-box.neg .impact-title { color: #C93B3B; }
+
+    .impact-list {
+      padding-left: 18px;
+      font-size: 14.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 5. Q&A 카드 */
+    .qa-item {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qa-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .qa-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .qa-a {
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--bg-cream);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* 6. 인터랙티브 30초 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.85;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #D4B98C;
+      border-radius: 6px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    /* 하단 푸터 & 리텐션 */
+    .footer-card {
+      background: var(--bg-soft-yellow);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-cta {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 12px;
+    }
+
+    .insta-btn {
+      display: inline-block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.55;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 브랜드 바 -->
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <span class="date-badge">2026.12.26 (토) 저녁</span>
+    </div>
+
+    <!-- 히어로 헤더 -->
+    <header class="hero-card">
+      <div class="hero-meta">
+        <span class="tag">#보안_경고</span><span class="tag">📰 출처: 뉴스1</span>
+      </div>
+      <h1 class="hero-title">네이버클라우드 공공 해킹 비상, 클라우드 보안에 적색경보 켜졌어요</h1>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>댓글 남겨주셔서 감사해요! 카드뉴스에 다 담지 못한 <strong>핵심 배경과 용어, 실전 체크리스트</strong>만 3분 컷으로 쏙쏙 정리해 왔어요 🐾</p>
+      </div>
+    </header>
+
+    <!-- 1. 3줄 결론 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">바쁜 분들을 위한 3줄 결론</h2>
+      </div>
+      <ul class="summary-list">
+        <li class="summary-item"><span class="summary-label">핵심 팩트</span><div>네이버클라우드 공공기관용 서비스에서 사이버 침해사고가 발생해 일부 고객사의 관리자 정보가 유출되었어요.</div></li><li class="summary-item"><span class="summary-label">핵심 숫자</span><div>12월 23일 침해사고 발생, KISA 즉각 조사 착수</div></li><li class="summary-item"><span class="summary-label">향후 관전 포인트</span><div>공공 클라우드 및 민간 CSP(클라우드 서비스 제공사)의 전반적인 보안 점검 결과와 후속 대책이에요.</div></li>
+      </ul>
+    </section>
+
+    <!-- 2. 배경과 맥락 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">도대체 무슨 일인가요? (배경과 맥락)</h2>
+      </div>
+      <p>12월 23일, 네이버클라우드가 제공하는 공공기관용 클라우드 서비스에서 사이버 침해사고가 발생했어요.</p><p>사고 발생 즉시 한국인터넷진흥원 등 관계 기관이 투입되어 정확한 원인 분석과 피해 규모 파악에 나섰답니다.</p><p>이번 사고로 일부 공공기관 고객사의 관리자 정보가 유출되면서, 국가 공공 인프라를 지탱하는 클라우드 보안에 강력한 경고등이 켜졌어요.</p>
+    </section>
+
+    <!-- 3. 모찌의 초간단 용어 사전 (2단계 구조) -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">모찌의 초간단 용어 사전</h2>
+      </div>
+      <div class="term-card">  <div class="term-name">① CSP (Cloud Service Provider)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>기업이나 공공기관에 서버, 스토리지 등 클라우드 컴퓨팅 인프라를 빌려주는 서비스 제공 업체를 뜻해요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>내 땅을 사서 건물을 짓는 대신, 잘 지어진 대형 오피스 빌딩의 사무실을 통째로 빌려 쓰는 임대인 같은 개념이에요.</div></div></div><div class="term-card">  <div class="term-name">② 관리자 정보 유출</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>시스템 전체를 통제하고 설정할 수 있는 최고 권한 계정의 정보가 외부 공격자에게 노출된 것을 말해요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>아파트 단지의 모든 현관문을 열 수 있는 마스터 키를 도둑에게 통째로 건네준 것만큼 위험한 상황이에요.</div></div></div>
+    </section>
+
+    <!-- 4. 내 지갑·포트폴리오 영향 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">그래서 내 지갑·포트폴리오엔 어떤 영향?</h2>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 긍정 요인 (기회)</div>
+        <ul class="impact-list"><li>이번 사건을 계기로 공공 및 민간 부문의 클라우드 보안 투자가 급격히 확대될 수 있어요.</li><li>강력한 보안 솔루션을 갖춘 사이버 보안 관련 기업들이 주목받는 기회가 될 수 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 부정 요인 (리스크)</div>
+        <ul class="impact-list"><li>클라우드 서비스 제공사의 신뢰도가 타격을 입으면서 관련 산업 전반에 대한 규제가 강화될 수 있어요.</li><li>공공 데이터와 연계된 시스템을 이용하는 기업과 기관들의 일시적인 보안 불안감이 커질 수 있어요.</li></ul>
+      </div>
+    </section>
+
+    <!-- 5. 독자 Q&A 3선 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">독자들이 가장 궁금해할 Q&amp;A 3선</h2>
+      </div>
+      <div class="qa-item">  <div class="qa-q">Q1. 일반 개인 사용자의 정보도 털렸나요?</div>  <div class="qa-a">이번 사고는 공공기관용 서비스를 타깃으로 발생했으며, 주로 일부 공공기관 고객사의 관리자 정보가 대상이에요. 일반 개인 사용자의 직접적인 피해 여부는 추가 조사를 지켜봐야 해요.</div></div><div class="qa-item">  <div class="qa-q">Q2. KISA는 구체적으로 어떤 조사를 하고 있나요?</div>  <div class="qa-a">한국인터넷진흥원은 침해사고 발생 시점부터 경로를 역추적하고 있으며, 추가 유출 가능성과 시스템 취약점을 집중적으로 분석하고 있어요.</div></div><div class="qa-item">  <div class="qa-q">Q3. 클라우드 서비스는 이제 안전하지 않은가요?</div>  <div class="qa-a">클라우드는 대기업이 관리해 기본 보안 수준이 높지만, 이번처럼 고도화된 침해사고는 언제든 발생할 수 있어 철저한 계정 관리가 병행되어야 해요.</div></div>
+    </section>
+
+    <!-- 6. 30초 실전 체크리스트 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2 class="section-title">오늘 당장 해볼 30초 실전 체크리스트</h2>
+      </div>
+      <ul class="checklist">
+        <li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">이용 중인 공공 클라우드 및 업무용 시스템의 관리자 계정 비밀번호를 즉시 변경하기</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">주요 로그인 계정에 2단계 인증 설정 여부 다시 확인하기</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">회사나 기관의 내부 보안 공지사항 및 권고사항 확인하기</span></li>
+      </ul>
+    </section>
+
+    <!-- 하단 리텐션 & 면책 -->
+    <div class="footer-card">
+      <div class="footer-cta">내일 아침 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <a class="insta-btn" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">@mochi_briefing 바로가기</a>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
