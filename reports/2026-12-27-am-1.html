@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 반도체 호황인데 정부 전망보다 낮다고요? 내년 한국 경제 3.7% 성장의 진실 🐾" />
+  <meta property="og:description" content="경제연구기관장이 발표한 내년 한국 경제성장률은 3.7%를 기록하며, 반도체 호황에도 정부 공식 전망치를 밑돌고 있어요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 반도체 호황인데 정부 전망보다 낮다고요? 내년 한국 경제 3.7% 성장의 진실 🐾</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF0F0;
+      --bg-soft-green: #EEF9F2;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #6E5D5F;
+      --text-muted: #9C8B8D;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #FF7B7B;
+      --accent-green: #2E9B63;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 6px 20px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.68;
+      word-break: keep-all;
+      padding: 0 16px 48px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(145deg, #FFF9E6 0%, #FFFFFF 100%);
+      border: 1.5px solid #F5E4B8;
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .hero-greeting strong {
+      color: var(--text-main);
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2B1B1D;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 58%, #FFE999 58%);
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    /* 1. 3줄 결론 리스트 */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    /* 3. 모찌의 초간단 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 4. 긍정 vs 부정 박스 */
+    .impact-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: var(--bg-soft-green);
+      border: 1px solid #CBEBD8;
+    }
+
+    .impact-box.neg {
+      background: var(--bg-soft-pink);
+      border: 1px solid #F9D2D2;
+    }
+
+    .impact-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .impact-box.pos .impact-title { color: #1E7A4B; }
+    .impact-box.neg .impact-title { color: #C93B3B; }
+
+    .impact-list {
+      padding-left: 18px;
+      font-size: 14.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 5. Q&A 카드 */
+    .qa-item {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qa-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .qa-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .qa-a {
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--bg-cream);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* 6. 인터랙티브 30초 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.85;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #D4B98C;
+      border-radius: 6px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    /* 하단 푸터 & 리텐션 */
+    .footer-card {
+      background: var(--bg-soft-yellow);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-cta {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 12px;
+    }
+
+    .insta-btn {
+      display: inline-block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.55;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 브랜드 바 -->
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <span class="date-badge">2026.12.27 (일) 오전</span>
+    </div>
+
+    <!-- 히어로 헤더 -->
+    <header class="hero-card">
+      <div class="hero-meta">
+        <span class="tag">#국내_경제</span><span class="tag">📰 출처: KBC광주방송</span>
+      </div>
+      <h1 class="hero-title">반도체 호황인데 정부 전망보다 낮다고요? 내년 한국 경제 3.7% 성장의 진실 🐾</h1>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>댓글 남겨주셔서 감사해요! 카드뉴스에 다 담지 못한 <strong>핵심 배경과 용어, 실전 체크리스트</strong>만 3분 컷으로 쏙쏙 정리해 왔어요 🐾</p>
+      </div>
+    </header>
+
+    <!-- 1. 3줄 결론 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">바쁜 분들을 위한 3줄 결론</h2>
+      </div>
+      <ul class="summary-list">
+        <li class="summary-item"><span class="summary-label">핵심 팩트</span><div>경제연구기관장이 발표한 내년 한국 경제성장률은 3.7%를 기록하며, 반도체 호황에도 정부 공식 전망치를 밑돌고 있어요.</div></li><li class="summary-item"><span class="summary-label">핵심 숫자</span><div>내년 한국 경제 성장률 전망치인 3.7%와 전체 예측 범위인 3.4~4.0%예요.</div></li><li class="summary-item"><span class="summary-label">향후 관전 포인트</span><div>AI 확산 속도와 글로벌 금리 변동이 내년 경제 성장의 성패를 가를 주요 복병으로 작용할 전망이에요.</div></li>
+      </ul>
+    </section>
+
+    <!-- 2. 배경과 맥락 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">도대체 무슨 일인가요? (배경과 맥락)</h2>
+      </div>
+      <p>주요 경제연구기관들이 내년도 한국 경제성장률이 3.7%를 기록할 것이라는 전망을 내놓았어요.</p><p>지금 우리 경제는 반도체가 이끌어가는 탄탄한 호황기를 지나고 있는데요.</p><p>놀랍게도 이러한 반도체 훈풍에도 불구하고 전문가들이 예상한 전체 성장률은 정부가 내놓았던 공식 전망치보다 다소 낮은 수준에 머물러 있어요.</p><p>왜 이런 현상이 나타나는 걸까요?</p><p>반도체 산업 혼자서 우리 경제 전체를 끌어올리기에는 AI 확산의 속도나 글로벌 금리 같은 전 세계적인 불확실성 리스크가 여전히 크기 때문이에요.</p>
+    </section>
+
+    <!-- 3. 모찌의 초간단 용어 사전 (2단계 구조) -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">모찌의 초간단 용어 사전</h2>
+      </div>
+      <div class="term-card">  <div class="term-name">① 경제성장률</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>한 나라의 경제가 1년 동안 얼마나 성장했는지를 보여주는 백분율 지표예요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>우리 집 가게가 작년보다 올해 장사를 얼마나 더 잘해서 지갑이 두둑해졌는지 보여주는 성적표라고 생각하면 쉬워요.</div></div></div><div class="term-card">  <div class="term-name">② 글로벌 금리</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>전 세계 금융시장의 기준이 되는 미국의 금리 등 대외적인 자금 조달 비용을 뜻해요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>전 세계 은행들이 돈을 빌려줄 때 매기는 대출 이자 요율로, 전 세계 경제의 날씨를 결정하는 우산 같은 존재예요.</div></div></div>
+    </section>
+
+    <!-- 4. 내 지갑·포트폴리오 영향 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">그래서 내 지갑·포트폴리오엔 어떤 영향?</h2>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 긍정 요인 (기회)</div>
+        <ul class="impact-list"><li>반도체 산업의 호황세가 내년까지 이어지면서 관련 기업들의 실적 개선 기회가 여전히 열려 있어요.</li><li>AI 관련 신기술 확산이 새로운 투자 종목과 비즈니스 성장의 발판을 마련해 줄 수 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 부정 요인 (리스크)</div>
+        <ul class="impact-list"><li>반도체 외의 내수나 타 업종의 회복 속도가 더뎌지면서 체감 경기가 다소 쌀쌀하게 느껴질 수 있어요.</li><li>글로벌 금리와 AI 수익성에 대한 불안감이 커지면 증시의 변동성이 언제든 커질 수 있어 주의가 필요해요.</li></ul>
+      </div>
+    </section>
+
+    <!-- 5. 독자 Q&A 3선 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">독자들이 가장 궁금해할 Q&amp;A 3선</h2>
+      </div>
+      <div class="qa-item">  <div class="qa-q">Q1. 반도체는 호황인데 왜 전체 성장률은 정부 전망보다 낮나요?</div>  <div class="qa-a">반도체 수출은 잘되지만 건설 경기나 자영업 등 내수 부문의 회복이 더디고, 글로벌 불확실성이 겹치면서 전체 경제 체력이 깎였기 때문이에요.</div></div><div class="qa-item">  <div class="qa-q">Q2. 이번 경제 성장의 예측 범위는 어떻게 되나요?</div>  <div class="qa-a">주요 기관들이 집계한 내년 한국 경제 성장률의 전체 예측 범위는 3.4%에서 4.0% 사이로 형성되어 있어요.</div></div><div class="qa-item">  <div class="qa-q">Q3. 내년 경제를 흔들 최대 복병은 무엇인가요?</div>  <div class="qa-a">AI 기술이 실제로 돈을 벌어다 줄 수 있는지에 대한 수익성 검증과 글로벌 금리의 움직임이 가장 큰 변수예요.</div></div>
+    </section>
+
+    <!-- 6. 30초 실전 체크리스트 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2 class="section-title">오늘 당장 해볼 30초 실전 체크리스트</h2>
+      </div>
+      <ul class="checklist">
+        <li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">한국은행 경제통계시스템(ECOS) 앱을 켜고 최신 금리 및 실물경제 지표를 확인해 보세요.</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">내년도 포트폴리오에서 반도체 외의 리스크를 방어할 수 있는 자산 비중을 점검해 보세요.</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">AI 산업과 글로벌 금리 관련 뉴스를 스크랩하며 경제 흐름을 가볍게 체크해 보세요.</span></li>
+      </ul>
+    </section>
+
+    <!-- 하단 리텐션 & 면책 -->
+    <div class="footer-card">
+      <div class="footer-cta">내일 아침 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <a class="insta-btn" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">@mochi_briefing 바로가기</a>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>

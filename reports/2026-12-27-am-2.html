@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] AI 해킹 공포에 아날로그 프린터 주가 138% 폭등한 이유!" />
+  <meta property="og:description" content="첨단 AI 해킹 위협이 거세지면서 보안을 위해 실물 문서를 찾는 아날로그의 부활이 관련 기업 주가를 끌어올리고 있어요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | AI 해킹 공포에 아날로그 프린터 주가 138% 폭등한 이유!</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF0F0;
+      --bg-soft-green: #EEF9F2;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #6E5D5F;
+      --text-muted: #9C8B8D;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #FF7B7B;
+      --accent-green: #2E9B63;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 6px 20px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.68;
+      word-break: keep-all;
+      padding: 0 16px 48px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(145deg, #FFF9E6 0%, #FFFFFF 100%);
+      border: 1.5px solid #F5E4B8;
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .hero-greeting strong {
+      color: var(--text-main);
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2B1B1D;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 58%, #FFE999 58%);
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    /* 1. 3줄 결론 리스트 */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    /* 3. 모찌의 초간단 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 4. 긍정 vs 부정 박스 */
+    .impact-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: var(--bg-soft-green);
+      border: 1px solid #CBEBD8;
+    }
+
+    .impact-box.neg {
+      background: var(--bg-soft-pink);
+      border: 1px solid #F9D2D2;
+    }
+
+    .impact-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .impact-box.pos .impact-title { color: #1E7A4B; }
+    .impact-box.neg .impact-title { color: #C93B3B; }
+
+    .impact-list {
+      padding-left: 18px;
+      font-size: 14.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 5. Q&A 카드 */
+    .qa-item {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qa-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .qa-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .qa-a {
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--bg-cream);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* 6. 인터랙티브 30초 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.85;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #D4B98C;
+      border-radius: 6px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    /* 하단 푸터 & 리텐션 */
+    .footer-card {
+      background: var(--bg-soft-yellow);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-cta {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 12px;
+    }
+
+    .insta-btn {
+      display: inline-block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.55;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 브랜드 바 -->
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <span class="date-badge">2026.12.27 (일) 오전</span>
+    </div>
+
+    <!-- 히어로 헤더 -->
+    <header class="hero-card">
+      <div class="hero-meta">
+        <span class="tag">#IT_테크</span><span class="tag">📰 출처: 조선일보</span>
+      </div>
+      <h1 class="hero-title">AI 해킹 공포에 아날로그 프린터 주가 138% 폭등한 이유!</h1>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>댓글 남겨주셔서 감사해요! 카드뉴스에 다 담지 못한 <strong>핵심 배경과 용어, 실전 체크리스트</strong>만 3분 컷으로 쏙쏙 정리해 왔어요 🐾</p>
+      </div>
+    </header>
+
+    <!-- 1. 3줄 결론 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">바쁜 분들을 위한 3줄 결론</h2>
+      </div>
+      <ul class="summary-list">
+        <li class="summary-item"><span class="summary-label">핵심 팩트</span><div>첨단 AI 해킹 위협이 거세지면서 보안을 위해 실물 문서를 찾는 아날로그의 부활이 관련 기업 주가를 끌어올리고 있어요.</div></li><li class="summary-item"><span class="summary-label">핵심 숫자</span><div>주가 138퍼센트 폭등, 고점 대비 60퍼센트 하락</div></li><li class="summary-item"><span class="summary-label">향후 관전 포인트</span><div>사이버 보안 위협 확대에 따른 실물 문서 수요 지속 여부와 관련 종목별 주가 양극화 흐름을 지켜봐야 해요.</div></li>
+      </ul>
+    </section>
+
+    <!-- 2. 배경과 맥락 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">도대체 무슨 일인가요? (배경과 맥락)</h2>
+      </div>
+      <p>고도화된 인공지능 해킹 공격이 기승을 부리면서 디지털 데이터 유출 사고가 빈번하게 발생하고 있어요.</p><p>기업과 개인들은 해킹 위험을 피하기 위해 프린터 등 아날로그 매체와 장비를 다시 찾는 추세예요.</p><p>이러한 아날로그 기반 보안 수요 급증으로 관련 기업 주가가 단숨에 138퍼센트 폭등하는 등 시장이 재편되고 있어요.</p>
+    </section>
+
+    <!-- 3. 모찌의 초간단 용어 사전 (2단계 구조) -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">모찌의 초간단 용어 사전</h2>
+      </div>
+      <div class="term-card">  <div class="term-name">① AI 해킹</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>인공지능 기술을 악용해 고도의 사이버 공격을 자동으로 수행하거나 취약점을 빠르게 찾아내는 해킹 방식을 말해요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>똑똑한 로봇 비서가 악하게 변해서 우리 집 도어락 비밀번호를 순식간에 알아내는 것과 같아요.</div></div></div><div class="term-card">  <div class="term-name">② 아날로그 보안</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>디지털 네트워크와 단절된 실물 문서나 물리적 기기를 활용해 정보 유출 위험을 원천 차단하는 보안 방식을 뜻해요.</div>  <div class="term-example"><div><span class="term-badge">🐶 모찌의 쉬운 예시</span>중요한 비밀 일기를 인터넷에 올리지 않고 꼭꼭 숨겨둔 금고에 종이로 보관하는 것과 같아요.</div></div></div>
+    </section>
+
+    <!-- 4. 내 지갑·포트폴리오 영향 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">그래서 내 지갑·포트폴리오엔 어떤 영향?</h2>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 긍정 요인 (기회)</div>
+        <ul class="impact-list"><li>실물 보안 기기 수요가 증가하면서 관련 아날로그 장비 제조 기업들의 실적 개선 기대감이 커지고 있어요.</li><li>디지털 데이터 중심의 보안 패러다임에서 벗어나 물리적 보안의 가치가 새롭게 조명받고 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 부정 요인 (리스크)</div>
+        <ul class="impact-list"><li>일부 관련 종목은 고점 대비 60퍼센트 하락하는 등 종목별 양극화가 심해 묻지마 투자는 위험해요.</li><li>일시적인 테마성 상승에 그칠 경우 급격한 변동성에 휘말릴 수 있어 주의가 필요해요.</li></ul>
+      </div>
+    </section>
+
+    <!-- 5. 독자 Q&A 3선 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">독자들이 가장 궁금해할 Q&amp;A 3선</h2>
+      </div>
+      <div class="qa-item">  <div class="qa-q">Q1. 왜 갑자기 프린터 주가가 폭등했나요?</div>  <div class="qa-a">첨단 AI 해킹으로 디지털 정보 유출이 심각해지면서 해킹이 불가능한 실물 문서와 프린터 같은 아날로그 장비 수요가 급증했기 때문이에요.</div></div><div class="qa-item">  <div class="qa-q">Q2. 모든 프린터 관련 기업 주가가 다 올랐나요?</div>  <div class="qa-a">아니에요. 종목별로 양극화가 심해서 고점 대비 60퍼센트 하락한 종목도 있는 반면, 수혜를 입은 특정 종목만 138퍼센트 급등세를 보였어요.</div></div><div class="qa-item">  <div class="qa-q">Q3. 디지털 시대에 아날로그 장비 인기가 계속 갈까요?</div>  <div class="qa-a">사이버 보안 위협이 고도화될수록 실물 자산을 선호하는 방어적 수요가 당분간 이어질 것으로 전망돼요.</div></div>
+    </section>
+
+    <!-- 6. 30초 실전 체크리스트 -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2 class="section-title">오늘 당장 해볼 30초 실전 체크리스트</h2>
+      </div>
+      <ul class="checklist">
+        <li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">주요 보안 솔루션 업체의 최근 공시 내용 확인하기</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">사용 중인 클라우드 계정의 2단계 인증 설정 상태 점검하기</span></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <span class="check-text">중요한 개인정보와 디지털 문서의 백업 상태 확인하기</span></li>
+      </ul>
+    </section>
+
+    <!-- 하단 리텐션 & 면책 -->
+    <div class="footer-card">
+      <div class="footer-cta">내일 아침 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <a class="insta-btn" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">@mochi_briefing 바로가기</a>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
