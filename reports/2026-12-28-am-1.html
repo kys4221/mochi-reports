@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 🚨 삼성전자 협력사 해킹 비상! 개인정보 1625건 유출의 충격" />
+  <meta property="og:description" content="[FACT] 반도체 핵심 공급망인 삼성전자 협력사 시스템이 해킹 공격을 받아 내부 정보가 외부로 유출되었어요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 🚨 삼성전자 협력사 해킹 비상! 개인정보 1625건 유출의 충격</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF1F0;
+      --bg-soft-orange: #FFF4E6;
+      --bg-soft-green: #ECFDF5;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #645355;
+      --text-muted: #988688;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #E85D4A;
+      --accent-green: #16804D;
+      --accent-blue: #2563EB;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 8px 24px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFF9E6 0%, #FFFDF7 240px, #FFFDF7 100%);
+      color: var(--text-main);
+      line-height: 1.72;
+      word-break: keep-all;
+      padding: 0 16px 56px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(150deg, #FFF9E5 0%, #FFFFFF 65%);
+      border: 1.5px solid #F5E3B3;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #F3E6CC;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .type-badge.fact {
+      background: #EBF3FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .type-badge.insight {
+      background: #FFF4DC;
+      color: #9A5518;
+      border: 1px solid #F5D799;
+    }
+
+    .type-badge.outlook {
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #A7F3D0;
+    }
+
+    .source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #FFFBF0;
+      border: 1px solid #F2E2BD;
+      border-radius: 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 하단 모찌 3단계 검증 원칙 박스 */
+    .verify-box {
+      background: #FBF9F5;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+    }
+
+    .verify-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2A191B;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 56%, #FFE88E 56%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 1. 핵심 3줄 결론 (TL;DR) */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 14.8px;
+      line-height: 1.62;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* 2. 사건의 배경 & 심층 분석 (소제목 + 문단 + 인용구 박스) */
+    .analysis-block {
+      margin-bottom: 18px;
+    }
+
+    .analysis-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .analysis-sub {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analysis-sub::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF5 100%);
+      border-left: 4.5px solid #F2B830;
+      border-radius: 0 16px 16px 0;
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .quote-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 3. 기회 vs 리스크 (수혜/피해 비교 카드) */
+    .impact-box {
+      border-radius: 18px;
+      padding: 17px 16px;
+      margin-bottom: 13px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: linear-gradient(180deg, #ECFDF5 0%, #F4FBF8 100%);
+      border: 1.5px solid #B7E4C7;
+    }
+
+    .impact-box.neg {
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFF7F5 100%);
+      border: 1.5px solid #FBC8C2;
+    }
+
+    .impact-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .impact-box.pos .impact-title { color: var(--accent-green); }
+    .impact-box.neg .impact-title { color: #C93B2B; }
+
+    .impact-cards {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .impact-point {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.3px;
+      line-height: 1.58;
+    }
+
+    .impact-point-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    /* 4. 앞으로 주목할 관전 포인트 (1~3개월) */
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .watch-item {
+      background: var(--bg-soft-blue);
+      border: 1.5px solid #CFE0FC;
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+
+    .watch-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .watch-desc {
+      font-size: 14.4px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. 인터랙티브 독자 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.86;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 2px solid #D4B98C;
+      border-radius: 7px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .check-how {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    /* 6. 모찌의 쉬운 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 하단 듀얼 CTA 푸터 */
+    .footer-card {
+      background: linear-gradient(145deg, #FFF6D6 0%, #FFFBF0 100%);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-cta {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-archive {
+      display: block;
+      background: #FFFFFF;
+      color: var(--accent-brown);
+      border: 1.5px solid #EBD28E;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-insta {
+      display: block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <div class="top-right">
+        <span class="read-time">⏱ 약 3분 읽기</span>
+        <span class="date-badge">2026.12.28 (월) 오전</span>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-meta"><span class="tag">#보안경고</span><span class="tag">#삼성전자</span><span class="tag">#개인정보유출</span><span class="tag">📰 한겨레</span></div>
+      <h1 class="hero-title">🚨 삼성전자 협력사 해킹 비상! 개인정보 1625건 유출의 충격</h1>
+      <p class="hero-lead">삼성전자 반도체 공급망을 겨냥한 해킹 사고가 발생했어요. 민감한 개인정보가 대거 유출되면서 2차 피해 우려가 커지고 있어요.</p>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>댓글 남겨주셔서 감사해요! 기사 원문에서 확인된 <strong>[FACT]</strong>와 모찌의 <strong>[INSIGHT · OUTLOOK]</strong>을 명확히 구분해 정리해 왔어요 🐾</p>
+      </div>
+      <div class="source-bar">  <span>📅 발행일: <strong>2026.12.27</strong></span>  <span>📰 출처: <strong>한겨레</strong></span></div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">1</span>
+          <h2 class="section-title">핵심 3줄 결론 (TL;DR)</h2>
+        </div>
+        <span class="type-badge fact">FACT · 확인된 사실</span>
+      </div>
+      <ul class="summary-list"><li class="summary-item"><span class="summary-label">FACT · 핵심 팩트</span><div>[FACT] 반도체 핵심 공급망인 <strong>삼성전자 협력사</strong> 시스템이 해킹 공격을 받아 내부 정보가 외부로 유출되었어요.</div></li><li class="summary-item"><span class="summary-label">FACT · 핵심 숫자</span><div>[FACT] 이번 해킹 사고로 인해 노출된 <span class="highlight">개인정보는 총 1,625건</span>에 달해 철저한 확인이 필요한 상황이에요.</div></li><li class="summary-item"><span class="summary-label">OUTLOOK · 관전 포인트</span><div>[OUTLOOK] 유출된 정보로 인한 스미싱이나 보이스피싱 등 <span class="highlight">2차 피해를 막기 위한 긴급 보안 조치</span>가 시급한 과제예요.</div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">2</span>
+          <h2 class="section-title">사건의 배경 &amp; 심층 분석</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="analysis-block">  <h3 class="analysis-sub">어디서 어떻게 뚫렸을까, 공급망 해킹의 실체</h3>  <p>이번 보안 사고는 대기업 본사가 아닌 상대적으로 보안이 취약할 수 있는 <strong>반도체 협력사</strong>의 시스템을 통해 발생했어요.</p><p>해커들은 공급망의 허술한 틈을 파고들어 내부 시스템을 침투했고, 그 결과 총 <span class="highlight">1,625건의 개인정보</span>가 외부로 유출되는 피해가 빚어졌어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">협력사 보안이 왜 삼성전자 전체의 문제일까</h3>  <p>현대 산업 생태계는 수많은 협력사와 촘촘하게 연결된 공급망 형태로 움직이기 때문에, 하나의 고리만 흔들려도 전체가 위협받을 수 있어요.</p><p>이번 사건은 대기업뿐만 아니라 중소 협력사들의 <strong>보안 관리 체계</strong>를 원점에서부터 다시 점검해야 한다는 강력한 경고음을 던지고 있어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">내 정보는 안전할까, 개인이 체감하는 불안감</h3>  <p>유출된 민감한 정보들은 자칫 스미싱이나 보이스피싱 같은 <span class="highlight">2차 범죄</span>에 악용될 수 있어 개인들의 불안감이 커지고 있어요.</p><p>공급망 해킹은 불특정 다수를 겨냥하기보다 정밀하게 타격을 노리는 경우가 많아 <strong>일상 속 선제적 예방 조치</strong>가 무엇보다 중요해졌어요.</p></div>
+      <div class="quote-box">  <span class="quote-label">💡 모찌의 핵심 통찰 · INSIGHT</span>  <p class="quote-text">이번 삼성전자 협력사 해킹 사고는 공급망 전체의 보안 체계를 재점검하고 2차 피해를 막는 철저한 대비가 시급함을 보여줘요.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">3</span>
+          <h2 class="section-title">기회 vs 리스크 (수혜 · 피해 분석)</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 기회 · 수혜 요인</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">보안 솔루션 및 사이버 방어 역량 강화</span>  이번 사고를 계기로 기업들의 <strong>보안 솔루션 투자</strong>가 확대되고 관련 사이버 방어 산업이 주목받을 가능성이 있어요.</li><li class="impact-point">  <span class="impact-point-title">공급망 전반의 보안 표준 업그레이드</span>  협력사를 포함한 <strong>공급망 보안 표준</strong>이 한층 더 강화되면서 장기적으로는 산업 전반의 정보보호 수준이 높아질 수 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 리스크 · 주의점</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">개인정보 유출에 따른 2차 범죄 노출</span>  유출된 정보가 스미싱이나 보이스피싱 등의 <strong>악성 범죄</strong>에 악용될 경우 일반 대중이 직접적인 피해를 볼 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">협력사 생태계 전반의 신뢰도 저하</span>  보안 관리 부실이 도마 위에 오르면서 협력사들에 대한 <strong>엄격한 검증과 관리 비용</strong>이 늘어나는 부담으로 작용할 수 있어요.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">4</span>
+          <h2 class="section-title">앞으로 주목할 관전 포인트 (1~3개월)</h2>
+        </div>
+        <span class="type-badge outlook">OUTLOOK · 관전 포인트</span>
+      </div>
+      <div class="watch-list"><div class="watch-item">  <span class="watch-badge">📅 피해 규모 추가 확인</span>  <p class="watch-desc">향후 1~3개월 동안 당국과 기업의 합동 조사를 통해 <strong>추가적인 개인정보 유출 여부</strong>와 피해 범위를 면밀히 지켜봐야 해요.</p></div><div class="watch-item">  <span class="watch-badge">📊 보안 투자 및 가이드라인</span>  <p class="watch-desc">정부와 업계가 내놓을 <strong>후속 보안 대책과 협력사 지원 가이드라인</strong>이 현장에 얼마나 실효성 있게 적용되는지 주목할 필요가 있어요.</p></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">5</span>
+          <h2 class="section-title">독자 실전 체크리스트</h2>
+        </div>
+      </div>
+      <ul class="checklist"><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">명의도용방지서비스 사이트 접속하기</span>    <span class="check-how">포털사이트에 M-Safer를 검색해 공식 사이트에 접속한 뒤 내 명의로 가입된 이동전화 회선을 꼼꼼히 확인하세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">신규 가입제한 설정으로 차단하기</span>    <span class="check-how">M-Safer 서비스 내에서 신규 가입제한 기능을 활용해 본인 모르게 개통되는 불법 이동전화 회선을 사전에 차단하세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">의심스러운 문자 및 연락 주의하기</span>    <span class="check-how">출처가 불분명한 번호로 온 문자메시지의 인터넷 주소를 절대 누르지 말고 즉시 삭제하는 습관을 들여보세요.</span>  </div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">6</span>
+          <h2 class="section-title">모찌의 쉬운 용어 사전</h2>
+        </div>
+      </div>
+      <div class="term-card">  <div class="term-name">① 공급망 공격 (Supply Chain Attack)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>보안이 상대적으로 취약한 협력사나 외부 업체의 시스템을 먼저 해킹한 뒤, 이를 교두보 삼아 최종 목표 기업의 네트워크에 침투하는 우회 해킹 기법이에요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>튼튼한 성문을 직접 부수는 대신 허술한 하청업체의 뒷문을 몰래 열고 들어와 본진을 흔드는 영리하고 교묘한 도둑에 비유할 수 있어요.</div></div><div class="term-card">  <div class="term-name">② 스미싱 (Smishing)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>문자메시지와 피싱의 합성어로, 악성 인터넷 주소가 담긴 문자를 보내어 개인정보나 금융 정보를 가로채는 사기 수법이에요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>택배 확인이나 모바일 청첩장인 줄 알고 무심코 링크를 눌렀다가 순식간에 내 스마트폰 정보가 빠져나가는 위험한 낚시와 같아요.</div></div>
+    </section>
+
+    <div class="source-bar">  <span>📅 발행일: <strong>2026.12.27</strong></span>  <span>📰 출처: <strong>한겨레</strong></span></div>
+
+    <div class="verify-box">
+      <div class="verify-title">🐾 모찌의 3단계 검증 원칙</div>
+      <ul class="verify-list">
+        <li>① <strong>확인된 사실만 표기</strong> — 원문에서 검증된 수치·주체·일정만 [FACT]로 담아요.</li>
+        <li>② <strong>해석은 분리 표시</strong> — 산업 맥락·기대감·전망은 [INSIGHT]·[OUTLOOK]으로 구분해요.</li>
+        <li>③ <strong>근거 부족 정보 제외</strong> — 출처 불명의 수치나 무관한 타 이슈는 과감히 제외해요.</li>
+      </ul>
+    </div>
+
+    <div class="footer-card">
+      <div class="footer-cta">오늘 리포트가 도움이 되셨나요?<br>매일 아침·저녁 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <div class="cta-group">
+        <a class="btn-archive" href="../index.html">📚 다른 모찌 리포트 더 보기 (아카이브 이동)</a>
+        <a class="btn-insta" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">🐶 @mochi_briefing 인스타그램으로 돌아가기</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
