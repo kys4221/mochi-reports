@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 💸 2030세대 빚 부담, 1년 새 130만 원 돌파!" />
+  <meta property="og:description" content="2030세대가 1년 동안 상환해야 할 원리금 부담이 급증했어요. 고금리 기조와 생활비 상승이 겹치며 청년층의 금융 부담이 최고조에 달한 상황이에요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 💸 2030세대 빚 부담, 1년 새 130만 원 돌파!</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF1F0;
+      --bg-soft-orange: #FFF4E6;
+      --bg-soft-green: #ECFDF5;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #645355;
+      --text-muted: #988688;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #E85D4A;
+      --accent-green: #16804D;
+      --accent-blue: #2563EB;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 8px 24px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFF9E6 0%, #FFFDF7 240px, #FFFDF7 100%);
+      color: var(--text-main);
+      line-height: 1.72;
+      word-break: keep-all;
+      padding: 0 16px 56px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(150deg, #FFF9E5 0%, #FFFFFF 65%);
+      border: 1.5px solid #F5E3B3;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #F3E6CC;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .type-badge.fact {
+      background: #EBF3FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .type-badge.insight {
+      background: #FFF4DC;
+      color: #9A5518;
+      border: 1px solid #F5D799;
+    }
+
+    .type-badge.outlook {
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #A7F3D0;
+    }
+
+    .source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #FFFBF0;
+      border: 1px solid #F2E2BD;
+      border-radius: 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 하단 모찌 3단계 검증 원칙 박스 */
+    .verify-box {
+      background: #FBF9F5;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+    }
+
+    .verify-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2A191B;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 56%, #FFE88E 56%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 1. 핵심 3줄 결론 (TL;DR) */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 14.8px;
+      line-height: 1.62;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* 2. 사건의 배경 & 심층 분석 (소제목 + 문단 + 인용구 박스) */
+    .analysis-block {
+      margin-bottom: 18px;
+    }
+
+    .analysis-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .analysis-sub {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analysis-sub::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF5 100%);
+      border-left: 4.5px solid #F2B830;
+      border-radius: 0 16px 16px 0;
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .quote-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 3. 기회 vs 리스크 (수혜/피해 비교 카드) */
+    .impact-box {
+      border-radius: 18px;
+      padding: 17px 16px;
+      margin-bottom: 13px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: linear-gradient(180deg, #ECFDF5 0%, #F4FBF8 100%);
+      border: 1.5px solid #B7E4C7;
+    }
+
+    .impact-box.neg {
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFF7F5 100%);
+      border: 1.5px solid #FBC8C2;
+    }
+
+    .impact-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .impact-box.pos .impact-title { color: var(--accent-green); }
+    .impact-box.neg .impact-title { color: #C93B2B; }
+
+    .impact-cards {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .impact-point {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.3px;
+      line-height: 1.58;
+    }
+
+    .impact-point-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    /* 4. 앞으로 주목할 관전 포인트 (1~3개월) */
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .watch-item {
+      background: var(--bg-soft-blue);
+      border: 1.5px solid #CFE0FC;
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+
+    .watch-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .watch-desc {
+      font-size: 14.4px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. 인터랙티브 독자 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.86;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 2px solid #D4B98C;
+      border-radius: 7px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .check-how {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    /* 6. 모찌의 쉬운 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 하단 듀얼 CTA 푸터 */
+    .footer-card {
+      background: linear-gradient(145deg, #FFF6D6 0%, #FFFBF0 100%);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-cta {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-archive {
+      display: block;
+      background: #FFFFFF;
+      color: var(--accent-brown);
+      border: 1.5px solid #EBD28E;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-insta {
+      display: block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <div class="top-right">
+        <span class="read-time">⏱ 약 3분 읽기</span>
+        <span class="date-badge">2026.12.28 (월) 저녁</span>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-meta"><span class="tag">#2030경제</span><span class="tag">#가계부채</span><span class="tag">#금리부담</span><span class="tag">📰 한국경제</span></div>
+      <h1 class="hero-title">💸 2030세대 빚 부담, 1년 새 130만 원 돌파!</h1>
+      <p class="hero-lead">최근 청년층의 금융 부담이 한계치에 다다랐다는 분석이 나왔어요. 1년 동안 갚아야 할 원리금만 130만 원을 넘어서며, 우리 경제의 허리인 2030세대의 어깨가 무거워지고 있어요.</p>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>댓글 남겨주셔서 감사해요! 기사 원문에서 확인된 <strong>[FACT]</strong>와 모찌의 <strong>[INSIGHT · OUTLOOK]</strong>을 명확히 구분해 정리해 왔어요 🐾</p>
+      </div>
+      <div class="source-bar">  <span>📅 발행일: <strong>2026.12.28</strong></span>  <span>📰 출처: <strong>한국경제</strong></span></div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">1</span>
+          <h2 class="section-title">핵심 3줄 결론 (TL;DR)</h2>
+        </div>
+        <span class="type-badge fact">FACT · 확인된 사실</span>
+      </div>
+      <ul class="summary-list"><li class="summary-item"><span class="summary-label">FACT · 핵심 팩트</span><div><span class="highlight">2030세대</span>가 1년 동안 상환해야 할 원리금 부담이 급증했어요. 고금리 기조와 생활비 상승이 겹치며 청년층의 <strong>금융 부담</strong>이 최고조에 달한 상황이에요.</div></li><li class="summary-item"><span class="summary-label">FACT · 핵심 숫자</span><div>청년층 1인당 1년 동안 갚아야 할 원리금은 <span class="highlight">130만 원</span>을 넘어섰어요. 이는 <span class="highlight">1년</span>이라는 짧은 기간 동안 부채 상환 압박이 가파르게 상승했음을 보여주는 핵심 지표예요.</div></li><li class="summary-item"><span class="summary-label">OUTLOOK · 관전 포인트</span><div>향후 <strong>금리 변동</strong>과 <strong>소득 증가율</strong> 추이가 관건이에요. 청년층의 상환 여력이 개선되지 않는다면 <strong>가계 부채</strong> 부실 우려가 커질 수 있어 면밀한 모니터링이 필요해요.</div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">2</span>
+          <h2 class="section-title">사건의 배경 &amp; 심층 분석</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="analysis-block">  <h3 class="analysis-sub">왜 2030세대의 빚만 유독 늘었을까</h3>  <p>최근 2030세대의 부채 문제는 단순히 개인의 소비 습관 때문이라기보다 구조적인 환경 변화가 커요. 고금리 기조가 장기화되면서 기존에 빌렸던 대출의 이자 비용이 눈덩이처럼 불어났거든요. 여기에 물가 상승으로 인한 생활비 부담까지 가중되면서, 소득의 상당 부분을 원리금 상환에 쏟아부어야 하는 상황이 되었어요.</p><p>특히 사회 초년생이 많은 2030세대는 자산 형성 초기 단계라 대출 의존도가 높을 수밖에 없어요. 소득 증가 속도가 대출 이자 상승 속도를 따라가지 못하면서, 매달 갚아야 할 돈은 늘어나는데 실질적인 가처분 소득은 줄어드는 악순환이 반복되고 있어요. 이는 청년층의 소비 여력을 크게 위축시키는 요인으로 작용하고 있어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">제2금융권과 신용대출의 위험한 늪</h3>  <p>청년층의 부채 구조를 살펴보면 제2금융권 대출이나 신용대출 비중이 적지 않아요. 은행권 대출이 어려운 경우 어쩔 수 없이 금리가 높은 곳을 찾게 되는데, 이것이 금리 상승기에는 치명적인 독이 되고 있어요. 이자 부담이 커지면 원금 상환은커녕 이자를 갚기 위해 또 다른 대출을 받는 돌려막기 상황에 빠질 위험도 커진답니다.</p><p>이러한 부채 구조는 경제 상황이 조금만 흔들려도 청년층의 가계 재무제표를 크게 악화시킬 수 있어요. 특히 대출의 질이 좋지 않은 경우, 연체율 상승으로 이어질 가능성이 높거든요. 금융 당국과 전문가들이 청년층의 부채 관리와 상환 능력 회복을 위한 대책 마련이 시급하다고 입을 모으는 이유이기도 해요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">상환 여력 악화가 가져올 경제적 파장</h3>  <p>청년층의 상환 여력 악화는 단순히 개인의 문제를 넘어 우리 경제 전반의 활력을 떨어뜨리는 요인이 될 수 있어요. 2030세대가 소비를 줄이면 내수 시장은 자연스럽게 침체되고, 이는 다시 기업의 실적 악화와 고용 감소로 이어지는 연쇄 반응을 일으키거든요. 젊은 층의 경제적 고립은 장기적으로 저출산과 같은 사회 문제와도 맞닿아 있어요.</p><p>결국 이번 130만 원이라는 수치는 청년들이 겪고 있는 경제적 고통을 상징적으로 보여주는 지표예요. 단순히 빚을 갚는 것을 넘어, 자산 형성을 통해 미래를 준비해야 할 시기에 부채 상환에만 매몰되는 현실은 우리 사회가 함께 고민해야 할 중요한 숙제예요. 앞으로 이들의 재무 건전성을 어떻게 회복할지가 핵심 관전 포인트가 될 거예요.</p></div>
+      <div class="quote-box">  <span class="quote-label">💡 모찌의 핵심 통찰 · INSIGHT</span>  <p class="quote-text">2030세대가 1년 동안 갚아야 할 빚이 130만 원을 넘어서며 청년층의 금융 부담이 최고조에 달했어요.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">3</span>
+          <h2 class="section-title">기회 vs 리스크 (수혜 · 피해 분석)</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 기회 · 수혜 요인</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">대환대출 플랫폼의 활성화</span>  고금리 대출을 낮은 금리로 갈아탈 수 있는 <strong>대환대출 플랫폼</strong>이 활성화되면서, 이자 부담을 줄일 수 있는 기회가 확대되고 있어요.</li><li class="impact-point">  <span class="impact-point-title">금융 당국의 청년 지원책</span>  청년층의 부채 부담을 완화하기 위한 <strong>금융 지원 프로그램</strong>이나 저금리 정책 상품이 늘어나면서 상환 부담을 덜 수 있는 창구가 생기고 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 리스크 · 주의점</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">연체율 상승에 따른 신용 하락</span>  원리금 상환 부담이 한계에 도달하면서 <strong>연체율</strong>이 상승할 경우, 개인의 신용 점수가 하락해 향후 금융 거래에 제약이 생길 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">소비 위축으로 인한 내수 침체</span>  청년층의 가처분 소득이 줄어들면서 전반적인 <strong>소비 여력</strong>이 감소하고, 이는 우리 경제의 내수 활력을 저해하는 리스크로 작용해요.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">4</span>
+          <h2 class="section-title">앞으로 주목할 관전 포인트 (1~3개월)</h2>
+        </div>
+        <span class="type-badge outlook">OUTLOOK · 관전 포인트</span>
+      </div>
+      <div class="watch-list"><div class="watch-item">  <span class="watch-badge">📊 가계부채 연체율</span>  <p class="watch-desc">향후 1~3개월간 청년층의 <strong>가계부채 연체율</strong> 추이를 지켜봐야 해요. 연체율이 급격히 오르면 금융권의 리스크 관리 강화로 이어질 수 있거든요.</p></div><div class="watch-item">  <span class="watch-badge">📈 기준금리 결정</span>  <p class="watch-desc">한국은행의 <strong>기준금리</strong> 결정 방향이 중요해요. 금리가 인하 기조로 전환된다면 청년층의 이자 비용 부담이 다소 완화될 가능성이 있어요.</p></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">5</span>
+          <h2 class="section-title">독자 실전 체크리스트</h2>
+        </div>
+      </div>
+      <ul class="checklist"><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">현재 대출 금리 전수 조사하기</span>    <span class="check-how">금융 앱을 활용해 본인이 보유한 모든 대출의 금리와 상환 일정을 엑셀이나 노트에 정리해 보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">대환대출 플랫폼 활용하기</span>    <span class="check-how">토스, 카카오페이 등 대환대출 비교 서비스를 통해 현재보다 낮은 금리로 갈아탈 수 있는지 확인해 보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">고정 지출 다이어트 실행</span>    <span class="check-how">가계부 앱을 통해 불필요한 구독 서비스나 고정 지출을 찾아내고, 이를 원리금 상환 재원으로 우선 배정하세요.</span>  </div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">6</span>
+          <h2 class="section-title">모찌의 쉬운 용어 사전</h2>
+        </div>
+      </div>
+      <div class="term-card">  <div class="term-name">① 원리금 상환</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>빌린 돈인 원금과 그에 따른 이자를 합쳐서 갚아나가는 것을 의미해요. 대출을 받을 때 매달 일정 금액을 갚기로 약속하는 방식이 일반적이에요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>매달 월급에서 50만 원씩 대출 원금과 이자를 떼어 은행에 보내는 과정이 바로 원리금 상환이에요.</div></div><div class="term-card">  <div class="term-name">② 가처분 소득</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>개인이 벌어들인 소득 중에서 세금이나 사회보험료 등을 제외하고 실제로 자유롭게 소비하거나 저축할 수 있는 돈을 말해요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>월급이 300만 원이라도 세금과 공과금을 떼고 나면 실제 내 손에 남는 250만 원이 바로 가처분 소득이에요.</div></div>
+    </section>
+
+    <div class="source-bar">  <span>📅 발행일: <strong>2026.12.28</strong></span>  <span>📰 출처: <strong>한국경제</strong></span></div>
+
+    <div class="verify-box">
+      <div class="verify-title">🐾 모찌의 3단계 검증 원칙</div>
+      <ul class="verify-list">
+        <li>① <strong>확인된 사실만 표기</strong> — 원문에서 검증된 수치·주체·일정만 [FACT]로 담아요.</li>
+        <li>② <strong>해석은 분리 표시</strong> — 산업 맥락·기대감·전망은 [INSIGHT]·[OUTLOOK]으로 구분해요.</li>
+        <li>③ <strong>근거 부족 정보 제외</strong> — 출처 불명의 수치나 무관한 타 이슈는 과감히 제외해요.</li>
+      </ul>
+    </div>
+
+    <div class="footer-card">
+      <div class="footer-cta">오늘 리포트가 도움이 되셨나요?<br>매일 아침·저녁 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <div class="cta-group">
+        <a class="btn-archive" href="../index.html">📚 다른 모찌 리포트 더 보기 (아카이브 이동)</a>
+        <a class="btn-insta" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">🐶 @mochi_briefing 인스타그램으로 돌아가기</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
