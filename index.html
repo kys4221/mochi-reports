@@ -2,90 +2,502 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f2" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🐾 @mochi_briefing 모찌 심화 리포트 아카이브" />
-  <meta property="og:description" content="매일 오전·저녁 2030 직장인과 초보 투자자를 위해 모찌가 3분 컷으로 정리하는 심화 경제 리포트 모음이에요." />
+  <meta property="og:title" content="모찌 브리핑 심층 리포트 | @mochi_briefing" />
+  <meta property="og:description" content="매일 오전·오후, 카드뉴스에 다 못 담은 핵심 내용을 모아 둡니다." />
   <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
-  <title>모찌 심화 리포트 아카이브 | @mochi_briefing</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <title>모찌 브리핑 심층 리포트 | @mochi_briefing</title>
   <style>
     :root {
-      --bg-cream: #FFFDF7;
-      --bg-soft-yellow: #FFF6D6;
-      --card-bg: #FFFFFF;
-      --text-main: #3D2C2E;
-      --text-sub: #6E5D5F;
-      --text-muted: #9C8B8D;
-      --accent-brown: #6B4423;
-      --border-soft: #F3EAD8;
-      --shadow-card: 0 6px 20px rgba(107, 68, 35, 0.06);
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-border: #f59e0b;
+      --text: #292524;
+      --text-sub: #57534e;
+      --text-muted: #78716c;
+      --border: #ebe3d5;
+      --shadow: 0 4px 16px rgba(41, 37, 36, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background-color: var(--bg-cream); color: var(--text-main);
-      line-height: 1.6; word-break: keep-all; padding: 20px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      word-break: keep-all;
+      padding: 20px 16px 48px;
     }
-    .container { max-width: 480px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(145deg, #FFF9E6 0%, #FFFFFF 100%);
-      border: 1.5px solid #F5E4B8; border-radius: 24px; padding: 22px 20px;
-      margin-bottom: 18px; box-shadow: var(--shadow-card);
-      display: flex; align-items: center; gap: 14px;
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
     }
-    .avatar {
-      width: 64px; height: 64px; border-radius: 50%; background: var(--bg-soft-yellow);
-      border: 2px solid #F5D98E; flex-shrink: 0; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; font-size: 30px;
+
+    .hub-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .hero h1 { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
-    .hero p { font-size: 13.5px; color: var(--text-sub); }
-    .list { display: flex; flex-direction: column; gap: 14px; }
-    .archive-card {
-      display: block; text-decoration: none; color: inherit;
-      background: var(--card-bg); border: 1.5px solid var(--border-soft);
-      border-radius: 20px; padding: 18px; box-shadow: var(--shadow-card);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+
+    .handle-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
     }
-    .archive-card:active { transform: scale(0.99); border-color: #F3DC9B; }
-    .archive-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-sub); font-weight: 600; margin-bottom: 8px; }
-    .archive-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); line-height: 1.4; margin-bottom: 8px; }
-    .archive-summary { font-size: 13.8px; color: var(--text-sub); line-height: 1.5; margin-bottom: 12px; }
-    .archive-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .tag { font-size: 11.5px; font-weight: 700; color: var(--accent-brown); background: var(--bg-soft-yellow); padding: 3px 9px; border-radius: 999px; }
-    .read-more { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--accent-brown); }
-    .footer {
-      margin-top: 24px; text-align: center; background: var(--bg-soft-yellow);
-      border: 1.5px solid #F3DC9B; border-radius: 20px; padding: 18px;
+
+    .hub-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
-    .insta-btn {
-      display: inline-block; margin-top: 10px; background: var(--text-main); color: #FFFFFF;
-      text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+
+    .hub-subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.55;
     }
-    .disclaimer { margin-top: 14px; font-size: 11.5px; color: var(--text-muted); text-align: center; }
+
+    .updated-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slot-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .slot-card.is-latest {
+      border: 2px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.14);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .slot-label-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .latest-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .slot-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .slot-key {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .slot-summary {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .report-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .report-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .slot-card.is-latest .report-btn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .report-btn:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+
+    .report-btn-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .report-btn-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .report-btn-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .report-btn-arrow {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .status-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .hub-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-link.muted {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <div class="avatar">
-        <img src="./assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
-      </div>
-      <div>
-        <h1>🐾 모찌 심화 리포트</h1>
-        <p>매일 오전·저녁 1분 브리핑의 핵심만 깊게 정리한 DM 리포트 아카이브예요.</p>
-      </div>
+    <header class="hub-header">
+      <div class="handle-pill">@mochi_briefing</div>
+      <h1 class="hub-title">모찌 브리핑 심층 리포트</h1>
+      <p class="hub-subtitle">매일 오전·오후, 카드뉴스에 다 못 담은 핵심 내용을 모아 둡니다.</p>
+      <p id="updated-meta" class="updated-meta" aria-live="polite"></p>
     </header>
-    <main class="list">
-      <a class="archive-card" href="./reports/2026-12-29-am-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.29 (화) 오전</span>    <span class="archive-src">📰 한국경제</span>  </div>  <h2 class="archive-title">월 수백만 원 클라우드 비용이 15만 원으로? ☁️</h2>  <p class="archive-summary">[FACT] 1) 한국경제 그동안 기업들에게 큰 부담이었던 AI 클라우드 이용료가 대폭 낮아졌어요. 서울 지역 기업을 대상으로 하는 파격적인 할인 정책이 시행되면서 기업들의 AI 기술 도입 장벽이 크게 낮아질 것으로 보여요.</p>  <div class="archive-foot"><span class="tag">#한국경제</span><span class="tag">#클라우드</span><span class="tag">#AI비용절감</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-29-am-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.29 (화) 오전</span>    <span class="archive-src">📰 연합인포맥스</span>  </div>  <h2 class="archive-title">💵 원달러 환율 1,340원 초반대 등락, 앞으로의 흐름은?</h2>  <p class="archive-summary">최근 뉴욕장과 국내 시장에서 원달러 환율이 소폭 상승하며 1,340원선 안팎에서 거래되고 있어요.</p>  <div class="archive-foot"><span class="tag">#원달러환율</span><span class="tag">#뉴욕장</span><span class="tag">#환율전망</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-28-pm-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.28 (월) 저녁</span>    <span class="archive-src">📰 연합뉴스TV</span>  </div>  <h2 class="archive-title">🚨 CU 점주·근무자 4.8만 명 개인정보 유출, 보안 비상!</h2>  <p class="archive-summary">BGF리테일이 운영하는 점포 관리 앱 CU스쿨을 통해 점주와 근무자들의 개인정보가 외부로 유출되는 사고가 발생했어요. 현재 회사는 보안 취약점을 점검하며 관계 기관과 대응책을 논의 중이에요.</p>  <div class="archive-foot"><span class="tag">#BGF리테일</span><span class="tag">#개인정보보호</span><span class="tag">#보안사고</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-28-pm-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.28 (월) 저녁</span>    <span class="archive-src">📰 한국경제</span>  </div>  <h2 class="archive-title">💸 2030세대 빚 부담, 1년 새 130만 원 돌파!</h2>  <p class="archive-summary">2030세대가 1년 동안 상환해야 할 원리금 부담이 급증했어요. 고금리 기조와 생활비 상승이 겹치며 청년층의 금융 부담이 최고조에 달한 상황이에요.</p>  <div class="archive-foot"><span class="tag">#2030경제</span><span class="tag">#가계부채</span><span class="tag">#금리부담</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-28-am-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.28 (월) 오전</span>    <span class="archive-src">📰 연합뉴스</span>  </div>  <h2 class="archive-title">💡 금융권 생산적금융 25조원 공급 돌파, 기업금융 체계가 바뀐다</h2>  <p class="archive-summary">[FACT] KB금융을 비롯한 금융권이 에너지 및 AI 등 미래 성장 동력 산업을 중심으로 대출과 자금을 집중 공급하고 있어요.</p>  <div class="archive-foot"><span class="tag">#생산적금융</span><span class="tag">#KB금융</span><span class="tag">#기업금융</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-28-am-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.28 (월) 오전</span>    <span class="archive-src">📰 연합인포맥스</span>  </div>  <h2 class="archive-title">🎄 송년회식 줄고 홈술 확산! 사라진 연말 특수와 자영업 위기</h2>  <p class="archive-summary">[FACT] 1) 12월 연말 대목을 맞았음에도 불구하고 고물가와 고금리 장기화로 인해 숙박음식업 카드이용액이 크게 줄어들었어요.</p>  <div class="archive-foot"><span class="tag">#소비자영업</span><span class="tag">#연말특수</span><span class="tag">#골목상권</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-27-pm-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.27 (일) 저녁</span>    <span class="archive-src">📰 매일경제 마켓</span>  </div>  <h2 class="archive-title">🎢 9000선 터치 후 급락, 롤러코스터 탄 코스피에서 살아남는 법</h2>  <p class="archive-summary">코스피 지수가 역사적인 9000선을 터치한 직후 차익실현 매물이 대거 출화하며 급락세로 전환했어요. 시장 전반의 상승보다는 가온전선, 안랩 등 특정 종목으로 수급이 쏠리는 극심한 양극화가 나타나고 있어요.</p>  <div class="archive-foot"><span class="tag">#국내증시</span><span class="tag">#코스피9000</span><span class="tag">#개별종목장세</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-27-pm-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.27 (일) 저녁</span>    <span class="archive-src">📰 대구일보</span>  </div>  <h2 class="archive-title">🚨 대구 중학생이 구글을 해킹했다고? 크롬 보안 취약점 발견한 사연</h2>  <p class="archive-summary">대구의 한 중학생이 글로벌 웹브라우저인 구글 크롬의 보안 허점을 찾아내며 공식 신고를 접수했어요.</p>  <div class="archive-foot"><span class="tag">#보안경고</span><span class="tag">#구글크롬</span><span class="tag">#화이트해커</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-27-am-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.27 (일) 오전</span>    <span class="archive-src">📰 KBC광주방송</span>  </div>  <h2 class="archive-title">📉 내년 경제성장률 3.7% 전망, 정부 눈높이 밑도는 이유는?</h2>  <p class="archive-summary">국내 주요 경제연구기관장 6명을 대상으로 한 설문 결과, 내년도 한국 경제성장률 전망치가 3.7%로 집계되었어요.</p>  <div class="archive-foot"><span class="tag">#거시경제</span><span class="tag">#경제성장률</span><span class="tag">#반도체수출</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-27-am-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.27 (일) 오전</span>    <span class="archive-src">📰 조선일보</span>  </div>  <h2 class="archive-title">AI 해킹 공포가 불러온 반전, 프린터 관련주 138% 급등의 비밀 🖨️</h2>  <p class="archive-summary">[FACT] 1) AI 해킹 위협이 고도화되면서 디지털 데이터 유출에 대한 경계감이 커지고 있어요. 이에 따라 실물 문서와 오프라인 인쇄 기기를 활용한 보안 방식에 시장의 관심이 쏠리며 관련 기업들이 주목받는 상황이에요.</p>  <div class="archive-foot"><span class="tag">#테크보안</span><span class="tag">#프린터관련주</span><span class="tag">#AI해킹</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-26-pm-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 저녁</span>    <span class="archive-src">📰 머니투데이</span>  </div>  <h2 class="archive-title">과징금 4.7조 원 폭탄 투하! 공정위의 칼끝이 향한 곳은? 🐾</h2>  <p class="archive-summary">공정위가 담합 엄벌주의 기조를 앞세워 역대급 규모인 4.7조 원의 과징금을 부과했어요.</p>  <div class="archive-foot"><span class="tag">#공정위_과징금</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-26-pm-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 저녁</span>    <span class="archive-src">📰 연합뉴스TV</span>  </div>  <h2 class="archive-title">32주 연속 내려가는 기름값, 지금이 지갑 지킬 찬스예요!</h2>  <p class="archive-summary">전국 주유소 기름값이 32주 연속 하락하면서 서울 휘발유 가격이 1,850원대에 진입했어요.</p>  <div class="archive-foot"><span class="tag">#유가_물가</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-26-am-1.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 오전</span>    <span class="archive-src">📰 이데일리</span>  </div>  <h2 class="archive-title">🚗 삼성전자 쉴 때 혼자 달렸다! 현대차그룹 시총 56조 원 급증의 비밀</h2>  <p class="archive-summary">삼성전자·SK하이닉스 등 반도체 대형주가 숨 고르기에 들어간 사이, 현대차그룹주가 새로운 코스피 주도주로 부상했어요.</p>  <div class="archive-foot"><span class="tag">#국내_증시</span><span class="tag">#AI_로봇</span><span class="read-more">읽기 👉</span></div></a><a class="archive-card" href="./reports/2026-12-26-am-2.html">  <div class="archive-top">    <span class="archive-date">📅 2026.12.26 (토) 오전</span>    <span class="archive-src">📰 조선일보</span>  </div>  <h2 class="archive-title">🤖 글로벌 휴머노이드 97% 쥔 중국, 로봇 핵심 기술 수출까지 막았다!</h2>  <p class="archive-summary">중국이 국가 안보(군사용 전용 방지)를 명분으로 로봇 핵심 소프트웨어와 정밀 구동 기술 10여 종의 해외 수출을 허가제(사실상 통제)로 묶었어요.</p>  <div class="archive-foot"><span class="tag">#글로벌_공급망</span><span class="tag">#로봇_기술통제</span><span class="read-more">읽기 👉</span></div></a>
+
+    <main id="slots-root" class="slots-list" aria-live="polite">
+      <div class="status-box">
+        <strong>최신 리포트를 불러오는 중이에요...</strong>
+        <span>잠시만 기다려 주세요.</span>
+      </div>
     </main>
-    <footer class="footer">
-      <div style="font-size:14.5px;font-weight:800;color:#6B4423;">매일 1분 경제 브리핑은 @mochi_briefing 🐶✨</div>
-      <a class="insta-btn" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">인스타그램 바로가기</a>
+
+    <footer class="hub-footer">
+      <div class="footer-links">
+        <a class="footer-link" href="https://www.instagram.com/mochi_briefing/" target="_blank" rel="noopener noreferrer">Instagram @mochi_briefing</a>
+        <a class="footer-link muted" href="./privacy.html">개인정보처리방침</a>
+      </div>
+      <p class="footer-note">본 리포트는 정보 제공 목적이며 최종 투자 판단과 책임은 본인에게 있습니다.</p>
     </footer>
-    <p class="disclaimer">※ 본 리포트는 정보 제공 목적이며 최종 투자 판단과 책임은 본인에게 있어요! 🐾</p>
   </div>
+
+  <script>
+    (function () {
+      var MAX_SLOTS = 4;
+      var root = document.getElementById("slots-root");
+      var updatedMeta = document.getElementById("updated-meta");
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function renderStatus(titleText, descText) {
+        clearNode(root);
+        var box = document.createElement("div");
+        box.className = "status-box";
+        var strong = document.createElement("strong");
+        strong.textContent = titleText;
+        var span = document.createElement("span");
+        span.textContent = descText;
+        box.appendChild(strong);
+        box.appendChild(span);
+        root.appendChild(box);
+      }
+
+      function isSafeUrl(raw) {
+        if (typeof raw !== "string") return false;
+        var trimmed = raw.trim();
+        if (!trimmed || /[\s\r\n\[\]()]/.test(trimmed)) return false;
+        if (trimmed.indexOf("https://") === 0 || trimmed.indexOf("http://") === 0) {
+          return true;
+        }
+        if (trimmed.indexOf("./") === 0 || trimmed.indexOf("reports/") === 0) {
+          return trimmed.indexOf("..") === -1;
+        }
+        return false;
+      }
+
+      function parseSlotSortKey(slotKey) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})-(am|pm)$/.exec(slotKey);
+        if (!m) return null;
+        return {
+          dateNum: Number(m[1] + m[2] + m[3]),
+          halfRank: m[4] === "pm" ? 1 : 0
+        };
+      }
+
+      function formatUpdatedAt(iso) {
+        if (typeof iso !== "string" || !iso.trim()) return "";
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso.trim());
+        if (!m) return "업데이트: " + iso.trim();
+        return "최근 업데이트 · " + m[1] + "." + m[2] + "." + m[3] + " " + m[4] + ":" + m[5] + " KST";
+      }
+
+      function buildReportButton(item) {
+        if (!item || typeof item !== "object") return null;
+        var url = typeof item.url === "string" ? item.url.trim() : "";
+        if (!isSafeUrl(url)) return null;
+
+        var displayTitle =
+          (typeof item.full_title === "string" && item.full_title.trim()) ||
+          (typeof item.long_title === "string" && item.long_title.trim()) ||
+          (typeof item.title === "string" && item.title.trim()) ||
+          "심층 리포트 보기";
+
+        var displaySummary =
+          (typeof item.summary === "string" && item.summary.trim()) ||
+          (typeof item.description === "string" && item.description.trim()) ||
+          "";
+
+        var a = document.createElement("a");
+        a.className = "report-btn";
+        a.setAttribute("href", url);
+
+        var textWrap = document.createElement("div");
+        textWrap.className = "report-btn-text";
+
+        var titleEl = document.createElement("span");
+        titleEl.className = "report-btn-title";
+        titleEl.textContent = displayTitle;
+        textWrap.appendChild(titleEl);
+
+        if (displaySummary) {
+          var descEl = document.createElement("span");
+          descEl.className = "report-btn-desc";
+          descEl.textContent = displaySummary;
+          textWrap.appendChild(descEl);
+        }
+
+        var arrowEl = document.createElement("span");
+        arrowEl.className = "report-btn-arrow";
+        arrowEl.setAttribute("aria-hidden", "true");
+        arrowEl.textContent = "→";
+
+        a.appendChild(textWrap);
+        a.appendChild(arrowEl);
+        return a;
+      }
+
+      function renderSlots(data) {
+        if (!data || typeof data !== "object") {
+          renderStatus("아직 등록된 리포트가 없어요.", "새 브리핑이 올라오면 이곳에 자동으로 표시됩니다.");
+          return;
+        }
+
+        if (typeof data.updated_at === "string" && data.updated_at.trim()) {
+          updatedMeta.textContent = formatUpdatedAt(data.updated_at);
+        }
+
+        var bySlot = data.by_slot && typeof data.by_slot === "object" ? data.by_slot : {};
+        var validKeys = Object.keys(bySlot).filter(function (k) {
+          return parseSlotSortKey(k) !== null && bySlot[k] && typeof bySlot[k] === "object";
+        });
+
+        validKeys.sort(function (a, b) {
+          var pa = parseSlotSortKey(a);
+          var pb = parseSlotSortKey(b);
+          if (pb.dateNum !== pa.dateNum) return pb.dateNum - pa.dateNum;
+          return pb.halfRank - pa.halfRank;
+        });
+
+        var recentKeys = validKeys.slice(0, MAX_SLOTS);
+        if (recentKeys.length === 0) {
+          renderStatus("표시할 브리핑 회차가 없어요.", "잠시 후 다시 확인해 주세요.");
+          return;
+        }
+
+        clearNode(root);
+
+        recentKeys.forEach(function (slotKey, index) {
+          var slot = bySlot[slotKey];
+          var card = document.createElement("section");
+          card.className = index === 0 ? "slot-card is-latest" : "slot-card";
+
+          var head = document.createElement("div");
+          head.className = "slot-head";
+
+          var labelGroup = document.createElement("div");
+          labelGroup.className = "slot-label-group";
+
+          if (index === 0) {
+            var badge = document.createElement("span");
+            badge.className = "latest-badge";
+            badge.textContent = "최신";
+            labelGroup.appendChild(badge);
+          }
+
+          var labelEl = document.createElement("h2");
+          labelEl.className = "slot-label";
+          labelEl.textContent =
+            typeof slot.label === "string" && slot.label.trim() ? slot.label.trim() : slotKey;
+          labelGroup.appendChild(labelEl);
+
+          var keyEl = document.createElement("span");
+          keyEl.className = "slot-key";
+          keyEl.textContent = slotKey.slice(0, 10);
+
+          head.appendChild(labelGroup);
+          head.appendChild(keyEl);
+          card.appendChild(head);
+
+          if (typeof slot.summary === "string" && slot.summary.trim()) {
+            var summaryEl = document.createElement("p");
+            summaryEl.className = "slot-summary";
+            summaryEl.textContent = slot.summary.trim();
+            card.appendChild(summaryEl);
+          }
+
+          var linksWrap = document.createElement("div");
+          linksWrap.className = "report-links";
+          var reportsArr = Array.isArray(slot.reports) ? slot.reports : [];
+          var appendedCount = 0;
+
+          reportsArr.forEach(function (rep) {
+            var btn = buildReportButton(rep);
+            if (btn) {
+              linksWrap.appendChild(btn);
+              appendedCount += 1;
+            }
+          });
+
+          if (appendedCount === 0) {
+            var emptyP = document.createElement("p");
+            emptyP.className = "slot-summary";
+            emptyP.textContent = "연결된 리포트 링크를 준비 중이에요.";
+            linksWrap.appendChild(emptyP);
+          }
+
+          card.appendChild(linksWrap);
+          root.appendChild(card);
+        });
+      }
+
+      var dataUrl = "./latest_reports.json?v=" + Date.now();
+      fetch(dataUrl, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status);
+          }
+          return res.json();
+        })
+        .then(function (json) {
+          renderSlots(json);
+        })
+        .catch(function () {
+          renderStatus(
+            "리포트 목록을 불러오지 못했어요.",
+            "네트워크 상태를 확인한 뒤 페이지를 새로고침해 주세요."
+          );
+        });
+    })();
+  </script>
 </body>
 </html>
