@@ -1,5 +1,9 @@
 {
-  "updated_at": "2026-12-29T09:52:00+09:00",
+  "updated_at": "2026-12-29T10:30:00+09:00",
+  "archive": {
+    "title": "📂 지난 브리핑 모아보기",
+    "url": "https://kys4221.github.io/mochi-reports/"
+  },
   "reports": [
     {
       "title": "1️⃣ 클라우드 15만원 분석",
@@ -13,5 +17,27 @@
       "title": "📂 지난 브리핑 모아보기",
       "url": "https://kys4221.github.io/mochi-reports/"
     }
-  ]
+  ],
+  "by_media": {
+    "여기에_오늘_게시물_media_id": [
+      {
+        "title": "1️⃣ 클라우드 15만원 분석",
+        "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-29-am-1.html"
+      },
+      {
+        "title": "2️⃣ 환율 1,340원대 전망",
+        "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-29-am-2.html"
+      }
+    ],
+    "여기에_어제_게시물_media_id": [
+      {
+        "title": "1️⃣ 반도체법·희토류 분석",
+        "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-28-pm-1.html"
+      },
+      {
+        "title": "2️⃣ 美쿠바공습·유가 영향",
+        "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-28-pm-2.html"
+      }
+    ]
+  }
 }
