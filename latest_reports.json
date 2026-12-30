@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T09:15:02+09:00",
+  "updated_at": "2026-12-30T21:30:46+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 소매판매·투자 두달 연속 얼",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-1.html"
+      "title": "1️⃣ 반도체 1조弗 시대 中企 낙",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-1.html"
     },
     {
-      "title": "2️⃣ 성탄절 구글 해킹에 제미나이",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-2.html"
+      "title": "2️⃣ AI 모델 70개 폭격 개발",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -206,6 +206,27 @@
         {
           "title": "2️⃣ 성탄절 구글 해킹에 제미나이",
           "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-2.html"
+        }
+      ]
+    },
+    "2026-12-30-pm": {
+      "label": "12월 30일 오후 브리핑",
+      "keywords": [
+        "1조",
+        "달러",
+        "반도체",
+        "수출",
+        "중소기업"
+      ],
+      "public_reply": "댓글 감사해요! 30일 오후 브리핑(반도체 1조弗 시대 中企 ·AI 모델 70개 폭격 개) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 반도체 1조弗 시대 中企 낙",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-1.html"
+        },
+        {
+          "title": "2️⃣ AI 모델 70개 폭격 개발",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-2.html"
         }
       ]
     }

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 💡 반도체 1조 달러 시대에 中企는 왜 웃지 못할까요?" />
+  <meta property="og:description" content="[FACT] 1) 사상 처음으로 반도체 수출 1조 달러 시대가 열렸으나, 영세 중소 협력사들은 실적 온기가 전혀 미치지 못하고 있어요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 💡 반도체 1조 달러 시대에 中企는 왜 웃지 못할까요?</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF1F0;
+      --bg-soft-orange: #FFF4E6;
+      --bg-soft-green: #ECFDF5;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #645355;
+      --text-muted: #988688;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #E85D4A;
+      --accent-green: #16804D;
+      --accent-blue: #2563EB;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 8px 24px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFF9E6 0%, #FFFDF7 240px, #FFFDF7 100%);
+      color: var(--text-main);
+      line-height: 1.72;
+      word-break: keep-all;
+      padding: 0 16px 56px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(150deg, #FFF9E5 0%, #FFFFFF 65%);
+      border: 1.5px solid #F5E3B3;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #F3E6CC;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .type-badge.fact {
+      background: #EBF3FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .type-badge.insight {
+      background: #FFF4DC;
+      color: #9A5518;
+      border: 1px solid #F5D799;
+    }
+
+    .type-badge.outlook {
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #A7F3D0;
+    }
+
+    .source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #FFFBF0;
+      border: 1px solid #F2E2BD;
+      border-radius: 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 하단 모찌 3단계 검증 원칙 박스 */
+    .verify-box {
+      background: #FBF9F5;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+    }
+
+    .verify-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2A191B;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 56%, #FFE88E 56%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 1. 핵심 3줄 결론 (TL;DR) */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 14.8px;
+      line-height: 1.62;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* 2. 사건의 배경 & 심층 분석 (소제목 + 문단 + 인용구 박스) */
+    .analysis-block {
+      margin-bottom: 18px;
+    }
+
+    .analysis-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .analysis-sub {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analysis-sub::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF5 100%);
+      border-left: 4.5px solid #F2B830;
+      border-radius: 0 16px 16px 0;
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .quote-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 3. 기회 vs 리스크 (수혜/피해 비교 카드) */
+    .impact-box {
+      border-radius: 18px;
+      padding: 17px 16px;
+      margin-bottom: 13px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: linear-gradient(180deg, #ECFDF5 0%, #F4FBF8 100%);
+      border: 1.5px solid #B7E4C7;
+    }
+
+    .impact-box.neg {
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFF7F5 100%);
+      border: 1.5px solid #FBC8C2;
+    }
+
+    .impact-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .impact-box.pos .impact-title { color: var(--accent-green); }
+    .impact-box.neg .impact-title { color: #C93B2B; }
+
+    .impact-cards {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .impact-point {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.3px;
+      line-height: 1.58;
+    }
+
+    .impact-point-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    /* 4. 앞으로 주목할 관전 포인트 (1~3개월) */
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .watch-item {
+      background: var(--bg-soft-blue);
+      border: 1.5px solid #CFE0FC;
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+
+    .watch-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .watch-desc {
+      font-size: 14.4px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. 인터랙티브 독자 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.86;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 2px solid #D4B98C;
+      border-radius: 7px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .check-how {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    /* 6. 모찌의 쉬운 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 하단 듀얼 CTA 푸터 */
+    .footer-card {
+      background: linear-gradient(145deg, #FFF6D6 0%, #FFFBF0 100%);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-cta {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-archive {
+      display: block;
+      background: #FFFFFF;
+      color: var(--accent-brown);
+      border: 1.5px solid #EBD28E;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-insta {
+      display: block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <div class="top-right">
+        <span class="read-time">⏱ 약 3분 읽기</span>
+        <span class="date-badge">2026.12.30 (수) 저녁</span>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-meta"><span class="tag">#국내증시</span><span class="tag">#반도체수출</span><span class="tag">#중소기업양극화</span><span class="tag">📰 한국무역협회-KITA.NET</span></div>
+      <h1 class="hero-title">💡 반도체 1조 달러 시대에 中企는 왜 웃지 못할까요?</h1>
+      <p class="hero-lead">사상 처음으로 반도체 수출 1조 달러를 돌파했지만 영세 협력사들은 실적 온기를 전혀 느끼지 못하고 있어요. 그 이면의 양극화 실태를 짚어봐요.</p>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>프로필 링크로 찾아와 주셔서 감사해요! 기사 원문에서 확인된 <strong>[FACT]</strong>와 모찌의 <strong>[INSIGHT · OUTLOOK]</strong>을 명확히 구분해 정리해 왔어요 🐾</p>
+      </div>
+      <div class="source-bar">  <span>📅 발행일: <strong>2026.12.30</strong></span>  <span>📰 출처: <strong>한국무역협회-KITA.NET</strong></span></div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">1</span>
+          <h2 class="section-title">핵심 3줄 결론 (TL;DR)</h2>
+        </div>
+        <span class="type-badge fact">FACT · 확인된 사실</span>
+      </div>
+      <ul class="summary-list"><li class="summary-item"><span class="summary-label">FACT · 핵심 팩트</span><div>[FACT] 1) 사상 처음으로 반도체 수출 <span class="highlight">1조 달러</span> 시대가 열렸으나, 영세 중소 협력사들은 실적 온기가 전혀 미치지 못하고 있어요.</div></li><li class="summary-item"><span class="summary-label">FACT · 핵심 숫자</span><div>[FACT] 2) 반도체 수출의 대기업 집중 비중은 <span class="highlight">85.4%</span>에 달하며, 상위 기업 중심의 편중 현상이 심화되고 있는 것으로 나타났어요.</div></li><li class="summary-item"><span class="summary-label">OUTLOOK · 관전 포인트</span><div>[OUTLOOK] 3) 향후 대기업의 초대형 설비 투자와 중소 협력사 간의 실적 격차를 해소할 수 있는 <strong>상생 구조</strong> 마련이 핵심 관전 포인트예요.</div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">2</span>
+          <h2 class="section-title">사건의 배경 &amp; 심층 분석</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="analysis-block">  <h3 class="analysis-sub">사상 최대 수출의 화려한 이면</h3>  <p>한국무역협회 대한민국 반도체 수출액이 사상 처음으로 <span class="highlight">1조 달러</span>를 돌파하며 역사적인 기록을 세웠어요. 글로벌 시장에서의 압도적인 점유율과 고공행진 덕분에 지표상으로는 눈부신 성장을 이뤄낸 셈이에요.</p><p>하지만 이 거대한 실적의 중심에는 소수의 대기업이 자리 잡고 있어요. 대기업 수출 비중이 <span class="highlight">85.4%</span>에 육박하면서, 수출 실적이 최고치를 찍는 동안에도 중소 협력사들은 실적 정체를 벗어나지 못하고 있어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">대기업과 중소기업의 체감 온도 차이</h3>  <p>수출 실적이 사상 최대를 기록했음에도 영세 중소기업들은 전년 대비 매출 정체율이 <span class="highlight">0.2%</span>에 머무는 등 온기를 전혀 느끼지 못하고 있어요. 조 단위의 대규모 시설 투자를 단행하는 대기업과 달리 중소 협력사들은 자금 조달 금리 <span class="highlight">5.8%</span>의 높은 금융 비용 부담을 고스란히 떠안고 있거든요.</p><p>글로벌 시장에서 제품 경쟁력이 높아졌음에도 불구하고 원가 상승분을 납품 단가에 제대로 반영하지 못하는 구조적 한계가 존재해요. 이로 인해 외형적 성장과 개별 기업이 느끼는 체감 경기 사이의 괴리가 점점 벌어지고 있어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">낙수효과 실종과 구조적 과제</h3>  <p>과거에는 대기업이 성장하면 자연스럽게 협력사로 성과가 확산되는 낙수효과를 기대할 수 있었지만, 현재 반도체 생태계에서는 이 공식이 제대로 작동하지 않고 있어요. 기술 집약도가 극도로 높아지면서 소수 핵심 협력사를 제외한 대다수 영세 업체는 소외되는 양상이에요.</p><p>결과적으로 반도체 산업 전체의 기초 체력을 튼튼하게 다지기 위해서는 대기업 중심의 성장뿐만 아니라 공급망 전반에 온기가 퍼질 수 있는 <strong>실효성 있는 대책</strong>이 절실히 요구되는 시점이에요.</p></div>
+      <div class="quote-box">  <span class="quote-label">💡 모찌의 핵심 통찰 · INSIGHT</span>  <p class="quote-text">반도체 수출 1조 달러의 거대한 기록 뒤에는 소외된 중소 협력사들의 냉랭한 체감 경기가 공존하고 있어요.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">3</span>
+          <h2 class="section-title">기회 vs 리스크 (수혜 · 피해 분석)</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 기회 · 수혜 요인</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">핵심 기술 보유 협력사의 재평가</span>  대체 불가능한 독자 기술을 갖춘 일부 소수의 부품·장비 협력사는 구조적 수혜를 입으며 <strong>기업 가치 재평가</strong> 기회를 맞이할 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">정부의 상생 정책 및 지원 확대</span>  대·중소기업 간 양극화 문제가 사회적 화두로 떠오르면서 실질적인 <strong>납품대금 연동제</strong>와 정책 자금 지원이 강화될 가능성이 커요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 리스크 · 주의점</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">영세 협력사의 재무 건전성 악화</span>  고금리 환경과 원가 상승 압박 속에서 납품 단가 인상이 어려워지면 중소 협력사들의 <strong>수익성 악화</strong>와 부실 위험이 커질 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">생태계 기초 체력 약화 우려</span>  수출 주역인 대기업과 바닥에서 받쳐주는 중소기업 간의 격차가 벌어지면 장기적으로 국내 <strong>반도체 공급망 생태계</strong> 전체가 흔들릴 수 있어요.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">4</span>
+          <h2 class="section-title">앞으로 주목할 관전 포인트 (1~3개월)</h2>
+        </div>
+        <span class="type-badge outlook">OUTLOOK · 관전 포인트</span>
+      </div>
+      <div class="watch-list"><div class="watch-item">  <span class="watch-badge">📅 1분기 대·중소기업 납품 실적</span>  <p class="watch-desc">향후 1~3개월 동안 주요 대기업의 실적 발표와 함께 1차 협력사를 넘어 2·3차 영세 <strong>중소 협력사들의 매출 회복세</strong>가 실제로 나타나는지 확인해야 해요.</p></div><div class="watch-item">  <span class="watch-badge">📊 정책 자금 및 지원금 집행 추이</span>  <p class="watch-desc">정부와 유관기관이 발표하는 중소기업 대상 <strong>금융 지원 및 정책 자금 집행률</strong>이 현장의 실질적인 금리 부담을 얼마나 낮춰주는지 점검할 필요가 있어요.</p></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">5</span>
+          <h2 class="section-title">독자 실전 체크리스트</h2>
+        </div>
+      </div>
+      <ul class="checklist"><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">중소벤처기업진흥공단 정책자금 공고 확인</span>    <span class="check-how">중소벤처기업진흥공단 공식 홈페이지에 접속하여 우리 회사에 맞는 정책자금 지원 공고와 금리 우대 조건을 검색해 보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">납품대금 연동제 적용 여부 및 계약서 점검</span>    <span class="check-how">현재 진행 중인 납품 계약에서 원자재 가격 변동분이 단가에 제대로 반영되고 있는지 납품대금 연동제 가이드라인을 바탕으로 확인해 보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">주요 고객사 공급망 다변화 동향 모니터링</span>    <span class="check-how">증권사 리포트와 경제 뉴스를 활용해 주요 대기업 고객사의 투자 계획 및 협력사 선정 기준 변화를 주기적으로 체크해 보세요.</span>  </div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">6</span>
+          <h2 class="section-title">모찌의 쉬운 용어 사전</h2>
+        </div>
+      </div>
+      <div class="term-card">  <div class="term-name">① 낙수효과 (Trickle-down Effect)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>대기업의 성장이 부수적으로 투자와 고용을 늘려 중소기업과 소비자 등 경제 전체로 온기가 퍼져나가게 한다는 경제 이론이에요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>거대한 폭포의 물이 넘쳐흘러 아래쪽 연못을 채우는 것처럼, 대기업이 돈을 많이 벌면 협력사 주머니에도 자연스럽게 여유가 생길 것이라 기대하는 상황이에요.</div></div><div class="term-card">  <div class="term-name">② 납품대금 연동제</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>원자재 가격이 상승할 때 그 부담을 납품하는 중소기업이 고스란히 떠안지 않고, 가격 변동분을 납품 단가에 반영하도록 법으로 보장하는 제도예요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>빵집에 밀가루 값이 오르면 식자재 납품 가격도 정당하게 올려주어 영세 업자가 빚더미에 앉는 것을 방지하는 착한 안전장치라고 볼 수 있어요.</div></div>
+    </section>
+
+    <div class="source-bar">  <span>📅 발행일: <strong>2026.12.30</strong></span>  <span>📰 출처: <strong>한국무역협회-KITA.NET</strong></span></div>
+
+    <div class="verify-box">
+      <div class="verify-title">🐾 모찌의 3단계 검증 원칙</div>
+      <ul class="verify-list">
+        <li>① <strong>확인된 사실만 표기</strong> — 원문에서 검증된 수치·주체·일정만 [FACT]로 담아요.</li>
+        <li>② <strong>해석은 분리 표시</strong> — 산업 맥락·기대감·전망은 [INSIGHT]·[OUTLOOK]으로 구분해요.</li>
+        <li>③ <strong>근거 부족 정보 제외</strong> — 출처 불명의 수치나 무관한 타 이슈는 과감히 제외해요.</li>
+      </ul>
+    </div>
+
+    <div class="footer-card">
+      <div class="footer-cta">오늘 리포트가 도움이 되셨나요?<br>매일 아침·저녁 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <div class="cta-group">
+        <a class="btn-archive" href="../index.html">📚 다른 모찌 리포트 더 보기 (아카이브 이동)</a>
+        <a class="btn-insta" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">🐶 @mochi_briefing 인스타그램으로 돌아가기</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
