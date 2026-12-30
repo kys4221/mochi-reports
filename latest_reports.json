@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T22:10:55+09:00",
+  "updated_at": "2026-12-30T09:15:02+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 비만약 임상 3상 돌입",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-29-pm-1.html"
+      "title": "1️⃣ 소매판매·투자 두달 연속 얼",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-1.html"
     },
     {
-      "title": "2️⃣ 한은 지방 이전 갈등",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-29-pm-2.html"
+      "title": "2️⃣ 성탄절 구글 해킹에 제미나이",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -185,6 +185,27 @@
         {
           "title": "2️⃣ 한은 지방 이전 갈등",
           "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-29-pm-2.html"
+        }
+      ]
+    },
+    "2026-12-30-am": {
+      "label": "12월 30일 오전 브리핑",
+      "keywords": [
+        "1.8%",
+        "산업생산",
+        "소매판매",
+        "설비투자",
+        "투자"
+      ],
+      "public_reply": "댓글 감사해요! 30일 오전 브리핑(소매판매·투자 두달 연속 ·성탄절 구글 해킹에 제미나) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 소매판매·투자 두달 연속 얼",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-1.html"
+        },
+        {
+          "title": "2️⃣ 성탄절 구글 해킹에 제미나이",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-am-2.html"
         }
       ]
     }
