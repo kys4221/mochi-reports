@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T21:30:46+09:00",
+  "updated_at": "2026-12-31T09:15:02+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 반도체 1조弗 시대 中企 낙",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-1.html"
+      "title": "1️⃣ 구글 AI 설계도 해킹 비상",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-am-1.html"
     },
     {
-      "title": "2️⃣ AI 모델 70개 폭격 개발",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-2.html"
+      "title": "2️⃣ 코스피 5177로 한 해 마",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-am-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -227,6 +227,27 @@
         {
           "title": "2️⃣ AI 모델 70개 폭격 개발",
           "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-30-pm-2.html"
+        }
+      ]
+    },
+    "2026-12-31-am": {
+      "label": "12월 31일 오전 브리핑",
+      "keywords": [
+        "수조",
+        "원대",
+        "구글",
+        "제미나이",
+        "해킹"
+      ],
+      "public_reply": "댓글 감사해요! 31일 오전 브리핑(구글 AI 설계도 해킹 비·코스피 5177로 한 해 ) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 구글 AI 설계도 해킹 비상",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-am-1.html"
+        },
+        {
+          "title": "2️⃣ 코스피 5177로 한 해 마",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-am-2.html"
         }
       ]
     }

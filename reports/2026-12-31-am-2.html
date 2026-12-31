@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 코스피 5177로 한 해 마감, 내 주식은 왜 파란불일까? 📉" />
+  <meta property="og:description" content="2026년 마지막 거래일, 코스피는 5177로 한 해를 마감했어요. 지수는 큰 폭으로 올랐지만, 실제 상장된 10개 종목 중 7개가 하락하며 투자자들의 체감 온도는 다소 낮았요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 코스피 5177로 한 해 마감, 내 주식은 왜 파란불일까? 📉</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF1F0;
+      --bg-soft-orange: #FFF4E6;
+      --bg-soft-green: #ECFDF5;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #645355;
+      --text-muted: #988688;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #E85D4A;
+      --accent-green: #16804D;
+      --accent-blue: #2563EB;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 8px 24px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFF9E6 0%, #FFFDF7 240px, #FFFDF7 100%);
+      color: var(--text-main);
+      line-height: 1.72;
+      word-break: keep-all;
+      padding: 0 16px 56px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(150deg, #FFF9E5 0%, #FFFFFF 65%);
+      border: 1.5px solid #F5E3B3;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #F3E6CC;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .type-badge.fact {
+      background: #EBF3FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .type-badge.insight {
+      background: #FFF4DC;
+      color: #9A5518;
+      border: 1px solid #F5D799;
+    }
+
+    .type-badge.outlook {
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #A7F3D0;
+    }
+
+    .source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #FFFBF0;
+      border: 1px solid #F2E2BD;
+      border-radius: 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 하단 모찌 3단계 검증 원칙 박스 */
+    .verify-box {
+      background: #FBF9F5;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+    }
+
+    .verify-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2A191B;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 56%, #FFE88E 56%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 1. 핵심 3줄 결론 (TL;DR) */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 14.8px;
+      line-height: 1.62;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* 2. 사건의 배경 & 심층 분석 (소제목 + 문단 + 인용구 박스) */
+    .analysis-block {
+      margin-bottom: 18px;
+    }
+
+    .analysis-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .analysis-sub {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analysis-sub::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF5 100%);
+      border-left: 4.5px solid #F2B830;
+      border-radius: 0 16px 16px 0;
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .quote-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 3. 기회 vs 리스크 (수혜/피해 비교 카드) */
+    .impact-box {
+      border-radius: 18px;
+      padding: 17px 16px;
+      margin-bottom: 13px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: linear-gradient(180deg, #ECFDF5 0%, #F4FBF8 100%);
+      border: 1.5px solid #B7E4C7;
+    }
+
+    .impact-box.neg {
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFF7F5 100%);
+      border: 1.5px solid #FBC8C2;
+    }
+
+    .impact-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .impact-box.pos .impact-title { color: var(--accent-green); }
+    .impact-box.neg .impact-title { color: #C93B2B; }
+
+    .impact-cards {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .impact-point {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.3px;
+      line-height: 1.58;
+    }
+
+    .impact-point-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    /* 4. 앞으로 주목할 관전 포인트 (1~3개월) */
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .watch-item {
+      background: var(--bg-soft-blue);
+      border: 1.5px solid #CFE0FC;
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+
+    .watch-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .watch-desc {
+      font-size: 14.4px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. 인터랙티브 독자 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.86;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 2px solid #D4B98C;
+      border-radius: 7px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .check-how {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    /* 6. 모찌의 쉬운 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 하단 듀얼 CTA 푸터 */
+    .footer-card {
+      background: linear-gradient(145deg, #FFF6D6 0%, #FFFBF0 100%);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-cta {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-archive {
+      display: block;
+      background: #FFFFFF;
+      color: var(--accent-brown);
+      border: 1.5px solid #EBD28E;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-insta {
+      display: block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <div class="top-right">
+        <span class="read-time">⏱ 약 3분 읽기</span>
+        <span class="date-badge">2026.12.31 (목) 오전</span>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-meta"><span class="tag">#국내증시</span><span class="tag">#코스피결산</span><span class="tag">#투자전략</span><span class="tag">📰 연합뉴스</span></div>
+      <h1 class="hero-title">코스피 5177로 한 해 마감, 내 주식은 왜 파란불일까? 📉</h1>
+      <p class="hero-lead">2026년 코스피가 22.9% 상승하며 화려하게 마무리했지만, 정작 내 계좌는 차가운 분들이 많아요. 지수와 실제 수익률 사이의 거대한 간극, 그 이유를 모찌가 꼼꼼히 짚어드릴게요.</p>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>프로필 링크로 찾아와 주셔서 감사해요! 기사 원문에서 확인된 <strong>[FACT]</strong>와 모찌의 <strong>[INSIGHT · OUTLOOK]</strong>을 명확히 구분해 정리해 왔어요 🐾</p>
+      </div>
+      <div class="source-bar">  <span>📅 발행일: <strong>2026.12.30</strong></span>  <span>📰 출처: <strong>연합뉴스</strong></span></div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">1</span>
+          <h2 class="section-title">핵심 3줄 결론 (TL;DR)</h2>
+        </div>
+        <span class="type-badge fact">FACT · 확인된 사실</span>
+      </div>
+      <ul class="summary-list"><li class="summary-item"><span class="summary-label">FACT · 핵심 팩트</span><div>2026년 마지막 거래일, <strong>코스피</strong>는 <span class="highlight">5177</span>로 한 해를 마감했어요. 지수는 큰 폭으로 올랐지만, 실제 상장된 <span class="highlight">10개 종목 중 7개</span>가 하락하며 투자자들의 체감 온도는 다소 낮았요.</div></li><li class="summary-item"><span class="summary-label">FACT · 핵심 숫자</span><div>2026년 한 해 동안 <strong>코스피</strong>는 연초 대비 <span class="highlight">22.9%</span> 상승하는 성과를 거두었어요. 하지만 전체 종목의 <span class="highlight">70%</span>가 하락세를 기록하며 지수 상승분과 개별 종목 수익률 사이의 양극화가 극명하게 나타났어요.</div></li><li class="summary-item"><span class="summary-label">OUTLOOK · 관전 포인트</span><div>향후 시장은 지수 중심의 상승세가 개별 종목으로 확산할지, 아니면 <strong>종목별 차별화</strong>가 지속될지가 관건이에요. 투자자들은 지수보다 내 <strong>포트폴리오</strong>의 실질 수익률을 점검하는 전략이 필요해요.</div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">2</span>
+          <h2 class="section-title">사건의 배경 &amp; 심층 분석</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="analysis-block">  <h3 class="analysis-sub">지수는 올랐는데 내 주식은 왜?</h3>  <p>2026년 증시는 <span class="highlight">코스피 5177</span>이라는 수치로 마감하며 겉보기엔 화려한 성적표를 받았어요. 연간 <span class="highlight">22.9%</span>라는 높은 상승률은 시장 전체가 뜨거웠음을 증명하지만, 정작 개인 투자자들의 표정은 밝지 않아요. 이는 지수를 견인하는 대형주와 일반 종목 사이의 성과 차이가 매우 컸기 때문이에요.</p><p>실제로 시장에 상장된 <span class="highlight">10개 종목 중 7개</span>가 하락했다는 사실은 이번 상승장이 일부 주도주에 집중되었음을 시사해요. 지수만 보고 시장 전체가 골고루 올랐다고 판단하기엔 무리가 있는 상황이죠. 투자자들은 지수 상승의 이면에 숨겨진 <strong>종목별 양극화</strong> 현상을 냉정하게 바라봐야 해요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">9천을 바라보던 꿈, 5177의 의미</h3>  <p>한때 <span class="highlight">9천</span> 포인트 돌파를 기대하며 시장의 기대감이 최고조에 달했던 시기도 있었어요. 하지만 결과적으로 <span class="highlight">5177</span>로 한 해를 마무리하며 투자자들 사이에서는 일장춘몽이라는 자조 섞인 목소리도 나오고 있어요. 기대치가 높았던 만큼 실망감도 클 수밖에 없는 구조예요.</p><p>시장 전문가들은 이러한 결과가 특정 섹터에 쏠린 수급 불균형에서 비롯되었다고 분석해요. 지수는 오르지만 내 계좌는 마이너스인 상황이 지속되면서, 많은 투자자가 <strong>포트폴리오</strong> 재정비의 필요성을 절실히 느끼고 있어요. 이제는 지수 추종보다는 개별 기업의 <strong>실적</strong>과 펀더멘털을 꼼꼼히 따져야 할 때예요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">양극화 시대의 생존 전략</h3>  <p>지수와 개별 종목의 괴리가 커질수록 투자자의 고민은 깊어질 수밖에 없어요. 단순히 시장 지수만 따라가는 투자 방식으로는 수익을 내기 어려운 <strong>차별화 장세</strong>가 이어지고 있거든요. 이제는 시장 전체의 흐름을 읽는 동시에, 내가 보유한 종목이 시장의 소외주인지 주도주인지 파악하는 것이 중요해요.</p><p>결국 이번 <span class="highlight">22.9%</span> 상승장의 주인공이 누구였는지 복기하는 과정이 필요해요. 특정 산업군에만 자금이 쏠리는 현상이 지속될지, 아니면 소외되었던 종목들로 <strong>순환매</strong>가 일어날지 예측해보는 것이 다음 투자의 핵심이에요. 내 계좌의 수익률을 지키기 위한 능동적인 대응이 그 어느 때보다 절실한 시점이에요.</p></div>
+      <div class="quote-box">  <span class="quote-label">💡 모찌의 핵심 통찰 · INSIGHT</span>  <p class="quote-text">지수가 <span class="highlight">22.9%</span> 올랐다고 해서 모든 투자자가 웃을 수는 없는 시장이에요. 이제는 지수라는 숫자 뒤에 숨겨진 <strong>종목별 수익률</strong>의 격차를 직시하고, 나만의 투자 기준을 다시 세워야 할 때예요.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">3</span>
+          <h2 class="section-title">기회 vs 리스크 (수혜 · 피해 분석)</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 기회 · 수혜 요인</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">저평가 우량주 발굴 기회</span>  지수 상승에서 소외되었지만 <strong>실적</strong>이 탄탄한 기업들이 시장의 관심을 받을 가능성이 있어요. <strong>저평가</strong>된 종목을 선별해 포트폴리오를 구성하면 향후 반등장에서 유리할 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">포트폴리오 다변화 효과</span>  특정 종목에 집중된 투자는 위험해요. 이번 양극화 장세를 교훈 삼아 <strong>섹터</strong>를 분산하고 리스크를 관리하는 습관을 들이면 장기적인 <strong>수익률</strong> 개선에 도움이 돼요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 리스크 · 주의점</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">종목별 수익률 양극화</span>  지수와 내 계좌의 괴리가 커지는 <strong>양극화</strong> 현상이 지속될 수 있어요. 시장 전체가 오를 것이라는 막연한 기대감으로 투자를 이어가면 자산 방어가 어려워질 수 있어요.</li><li class="impact-point">  <span class="impact-point-title">지수 착시 효과 주의</span>  코스피 <span class="highlight">5177</span>이라는 지수만 보고 시장 상황을 낙관하는 것은 위험해요. 실제 내 자산의 <strong>수익률</strong>이 시장 평균을 하회하고 있다면 전략 수정이 반드시 필요해요.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">4</span>
+          <h2 class="section-title">앞으로 주목할 관전 포인트 (1~3개월)</h2>
+        </div>
+        <span class="type-badge outlook">OUTLOOK · 관전 포인트</span>
+      </div>
+      <div class="watch-list"><div class="watch-item">  <span class="watch-badge">📅 1분기 실적 발표</span>  <p class="watch-desc">기업들의 <strong>실적</strong>이 지수 상승분을 뒷받침할 수 있을지 확인해야 해요. <strong>영업이익</strong> 성장률이 둔화하는 기업은 시장의 외면을 받을 가능성이 높으니 꼼꼼히 체크하세요.</p></div><div class="watch-item">  <span class="watch-badge">📊 수급 동향 변화</span>  <p class="watch-desc">외국인과 기관의 <strong>수급</strong>이 특정 대형주에만 쏠리는지, 아니면 중소형주로 확산하는지 확인하세요. <strong>거래량</strong> 변화가 향후 주가 방향성을 결정하는 핵심 변수가 될 거예요.</p></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">5</span>
+          <h2 class="section-title">독자 실전 체크리스트</h2>
+        </div>
+      </div>
+      <ul class="checklist"><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">증권사 앱 수익률 비교</span>    <span class="check-how">사용 중인 증권사 앱의 계좌 분석 메뉴에서 나의 연간 수익률을 확인하세요. 코스피 상승률인 22.9%와 비교해 내 성과가 어느 정도인지 객관적으로 파악해 보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">보유 종목 비중 점검</span>    <span class="check-how">특정 섹터나 종목에 자산이 과도하게 쏠려 있는지 확인하세요. 종목별 비중을 기록해 보고, 시장 변동성에 대비해 포트폴리오를 분산할 계획을 세워보세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">기업 실적 리포트 확인</span>    <span class="check-how">네이버 금융이나 증권사 앱에서 보유 종목의 최근 1년 실적 리포트를 검색하세요. 주가 상승의 근거가 탄탄한 실적인지, 아니면 단순 기대감인지 확인하는 것이 중요해요.</span>  </div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">6</span>
+          <h2 class="section-title">모찌의 쉬운 용어 사전</h2>
+        </div>
+      </div>
+      <div class="term-card">  <div class="term-name">① 순환매 (Sector Rotation)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>시장에서 특정 업종이나 종목으로 자금이 몰렸다가, 이후 다른 업종으로 이동하며 상승세가 옮겨가는 현상을 의미해요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>반도체 주식이 한참 오르다가 잠시 쉬어갈 때, 그동안 소외되었던 자동차나 화학 주식으로 투자자들의 관심이 옮겨가며 오르는 상황을 떠올려보세요.</div></div><div class="term-card">  <div class="term-name">② 펀더멘털 (Fundamental)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>기업의 매출, 영업이익, 자산 가치 등 회사의 내재적인 가치를 결정하는 기초적인 경제적 요소를 뜻해요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>건물을 지을 때 기초 공사가 튼튼해야 무너지지 않는 것처럼, 회사가 돈을 잘 벌고 재무 상태가 건강한지를 판단하는 기준이라고 생각하면 쉬워요.</div></div>
+    </section>
+
+    <div class="source-bar">  <span>📅 발행일: <strong>2026.12.30</strong></span>  <span>📰 출처: <strong>연합뉴스</strong></span></div>
+
+    <div class="verify-box">
+      <div class="verify-title">🐾 모찌의 3단계 검증 원칙</div>
+      <ul class="verify-list">
+        <li>① <strong>확인된 사실만 표기</strong> — 원문에서 검증된 수치·주체·일정만 [FACT]로 담아요.</li>
+        <li>② <strong>해석은 분리 표시</strong> — 산업 맥락·기대감·전망은 [INSIGHT]·[OUTLOOK]으로 구분해요.</li>
+        <li>③ <strong>근거 부족 정보 제외</strong> — 출처 불명의 수치나 무관한 타 이슈는 과감히 제외해요.</li>
+      </ul>
+    </div>
+
+    <div class="footer-card">
+      <div class="footer-cta">오늘 리포트가 도움이 되셨나요?<br>매일 아침·저녁 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <div class="cta-group">
+        <a class="btn-archive" href="../index.html">📚 다른 모찌 리포트 더 보기 (아카이브 이동)</a>
+        <a class="btn-insta" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">🐶 @mochi_briefing 인스타그램으로 돌아가기</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
