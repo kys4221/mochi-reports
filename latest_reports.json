@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T21:35:24+09:00",
+  "updated_at": "2027-01-01T09:15:02+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 정부 GPU 3만 3천장 배",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-pm-1.html"
+      "title": "1️⃣ 가상화폐 9만 원서 21원",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-am-1.html"
     },
     {
-      "title": "2️⃣ 비수도권 이주 시 양도세 감",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-pm-2.html"
+      "title": "2️⃣ AI 해킹 공포에 프린터 주",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-am-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -269,6 +269,27 @@
         {
           "title": "2️⃣ 비수도권 이주 시 양도세 감",
           "url": "https://kys4221.github.io/mochi-reports/reports/2026-12-31-pm-2.html"
+        }
+      ]
+    },
+    "2027-01-01-am": {
+      "label": "1월 1일 오전 브리핑",
+      "keywords": [
+        "21원",
+        "비트코인",
+        "가상화폐",
+        "게임업계",
+        "9만"
+      ],
+      "public_reply": "댓글 감사해요! 1일 오전 브리핑(가상화폐 9만 원서 21원·AI 해킹 공포에 프린터 ) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 가상화폐 9만 원서 21원",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-am-1.html"
+        },
+        {
+          "title": "2️⃣ AI 해킹 공포에 프린터 주",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-am-2.html"
         }
       ]
     }
