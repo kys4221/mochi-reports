@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="[모찌 심화 리포트] 두 달 만에 8천만 원이 3억 원으로? 재초환 대혼란 🏠" />
+  <meta property="og:description" content="경기도 내 일부 재건축 단지에서 재건축초과이익환수금 부담금이 급등하며 조합과 지자체 간 갈등이 심화되고 있어요. 산정 과정의 불투명성이 주된 원인으로 지목돼요." />
+  <meta property="og:image" content="https://kys4221.github.io/mochi-reports/assets/mochi_hello.png" />
+  <title>모찌 심화 리포트 | 두 달 만에 8천만 원이 3억 원으로? 재초환 대혼란 🏠</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-soft-yellow: #FFF6D6;
+      --bg-soft-pink: #FFF1F0;
+      --bg-soft-orange: #FFF4E6;
+      --bg-soft-green: #ECFDF5;
+      --bg-soft-blue: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --text-main: #3D2C2E;
+      --text-sub: #645355;
+      --text-muted: #988688;
+      --accent-brown: #6B4423;
+      --accent-yellow: #FFD24C;
+      --accent-coral: #E85D4A;
+      --accent-green: #16804D;
+      --accent-blue: #2563EB;
+      --border-soft: #F3EAD8;
+      --shadow-card: 0 8px 24px rgba(107, 68, 35, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFF9E6 0%, #FFFDF7 240px, #FFFDF7 100%);
+      color: var(--text-main);
+      line-height: 1.72;
+      word-break: keep-all;
+      padding: 0 16px 56px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 상단 브랜드 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #F5E1A4;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .date-badge {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(150deg, #FFF9E5 0%, #FFFFFF 65%);
+      border: 1.5px solid #F5E3B3;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brown);
+      background: #FFFFFF;
+      border: 1px solid #F0DFB4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .hero-greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mochi-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bg-soft-yellow);
+      border: 2px solid #F5D98E;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .mochi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-greeting p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 공통 섹션 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #F3E6CC;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .type-badge.fact {
+      background: #EBF3FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .type-badge.insight {
+      background: #FFF4DC;
+      color: #9A5518;
+      border: 1px solid #F5D799;
+    }
+
+    .type-badge.outlook {
+      background: #ECFDF5;
+      color: #0F766E;
+      border: 1px solid #A7F3D0;
+    }
+
+    .source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: #FFFBF0;
+      border: 1px solid #F2E2BD;
+      border-radius: 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 하단 모찌 3단계 검증 원칙 박스 */
+    .verify-box {
+      background: #FBF9F5;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.58;
+    }
+
+    .verify-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #2A191B;
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 56%, #FFE88E 56%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 1. 핵심 3줄 결론 (TL;DR) */
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 14.8px;
+      line-height: 1.62;
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      background: var(--bg-soft-yellow);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* 2. 사건의 배경 & 심층 분석 (소제목 + 문단 + 인용구 박스) */
+    .analysis-block {
+      margin-bottom: 18px;
+    }
+
+    .analysis-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .analysis-sub {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analysis-sub::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF5 100%);
+      border-left: 4.5px solid #F2B830;
+      border-radius: 0 16px 16px 0;
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .quote-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 3. 기회 vs 리스크 (수혜/피해 비교 카드) */
+    .impact-box {
+      border-radius: 18px;
+      padding: 17px 16px;
+      margin-bottom: 13px;
+    }
+
+    .impact-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-box.pos {
+      background: linear-gradient(180deg, #ECFDF5 0%, #F4FBF8 100%);
+      border: 1.5px solid #B7E4C7;
+    }
+
+    .impact-box.neg {
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFF7F5 100%);
+      border: 1.5px solid #FBC8C2;
+    }
+
+    .impact-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .impact-box.pos .impact-title { color: var(--accent-green); }
+    .impact-box.neg .impact-title { color: #C93B2B; }
+
+    .impact-cards {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .impact-point {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.3px;
+      line-height: 1.58;
+    }
+
+    .impact-point-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    /* 4. 앞으로 주목할 관전 포인트 (1~3개월) */
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .watch-item {
+      background: var(--bg-soft-blue);
+      border: 1.5px solid #CFE0FC;
+      border-radius: 15px;
+      padding: 13px 15px;
+    }
+
+    .watch-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .watch-desc {
+      font-size: 14.4px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. 인터랙티브 독자 실전 체크리스트 */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked {
+      background: var(--bg-soft-green);
+      border-color: #B7E4C7;
+      opacity: 0.86;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 2px solid #D4B98C;
+      border-radius: 7px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .check-how {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    /* 6. 모찌의 쉬운 용어 사전 (2단계 구조) */
+    .term-card {
+      background: #FFFDF9;
+      border: 1.5px solid #F3E5C8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .term-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .term-def {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid #F2ECE1;
+      margin-bottom: 8px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-example {
+      background: var(--bg-soft-yellow);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.2px;
+      line-height: 1.58;
+    }
+
+    .term-badge {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .term-example .term-badge {
+      color: var(--accent-brown);
+    }
+
+    /* 하단 듀얼 CTA 푸터 */
+    .footer-card {
+      background: linear-gradient(145deg, #FFF6D6 0%, #FFFBF0 100%);
+      border: 1.5px solid #F3DC9B;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-cta {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-archive {
+      display: block;
+      background: #FFFFFF;
+      color: var(--accent-brown);
+      border: 1.5px solid #EBD28E;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-insta {
+      display: block;
+      background: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(61, 44, 46, 0.18);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand-badge">🐾 모찌 심화 리포트</span>
+      <div class="top-right">
+        <span class="read-time">⏱ 약 3분 읽기</span>
+        <span class="date-badge">2027.01.01 (금) 저녁</span>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-meta"><span class="tag">#부동산</span><span class="tag">#재초환</span><span class="tag">#경기도재건축</span><span class="tag">📰 매일경제</span></div>
+      <h1 class="hero-title">두 달 만에 8천만 원이 3억 원으로? 재초환 대혼란 🏠</h1>
+      <p class="hero-lead">경기도 재건축 단지에서 발생한 재건축초과이익환수금 산정 논란이 뜨거워요. 우편함에 꽂힌 175억 원 고지서, 도대체 무슨 일이 벌어지고 있는 걸까요?</p>
+      <div class="hero-greeting">
+        <div class="mochi-avatar">
+          <img src="../assets/mochi_hello.png" alt="모찌" onerror="this.style.display='none'; this.parentElement.textContent='🐶';" />
+        </div>
+        <p>프로필 링크로 찾아와 주셔서 감사해요! 기사 원문에서 확인된 <strong>[FACT]</strong>와 모찌의 <strong>[INSIGHT · OUTLOOK]</strong>을 명확히 구분해 정리해 왔어요 🐾</p>
+      </div>
+      <div class="source-bar">  <span>📅 발행일: <strong>2027.01.01</strong></span>  <span>📰 출처: <strong>매일경제</strong></span></div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">1</span>
+          <h2 class="section-title">핵심 3줄 결론 (TL;DR)</h2>
+        </div>
+        <span class="type-badge fact">FACT · 확인된 사실</span>
+      </div>
+      <ul class="summary-list"><li class="summary-item"><span class="summary-label">FACT · 핵심 팩트</span><div>경기도 내 일부 재건축 단지에서 <strong>재건축초과이익환수금</strong> 부담금이 급등하며 조합과 지자체 간 갈등이 심화되고 있어요. 산정 과정의 불투명성이 주된 원인으로 지목돼요.</div></li><li class="summary-item"><span class="summary-label">FACT · 핵심 숫자</span><div>재건축 부담금이 두 달 만에 <span class="highlight">8천만 원</span>에서 <span class="highlight">3억 원</span>으로 치솟았고, 일부 단지는 <span class="highlight">175억 원</span>에 달하는 고지서를 받으며 전국 <span class="highlight">53곳</span> 단지가 혼란에 빠졌어요.</div></li><li class="summary-item"><span class="summary-label">OUTLOOK · 관전 포인트</span><div>향후 지자체의 <strong>부담금 산정 내역</strong> 공개 여부와 조합원들의 <strong>이의신청</strong> 결과가 법적 분쟁의 핵심 관전 포인트가 될 것으로 보여요.</div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">2</span>
+          <h2 class="section-title">사건의 배경 &amp; 심층 분석</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="analysis-block">  <h3 class="analysis-sub">두 달 만에 4배 급등, 왜 이런 일이?</h3>  <p>최근 경기도 일부 재건축 단지에서 통보된 부담금이 불과 두 달 만에 <span class="highlight">8천만 원</span>에서 <span class="highlight">3억 원</span>으로 급격히 늘어나며 조합원들의 반발이 거세지고 있어요. 재건축초과이익환수제는 재건축으로 얻은 조합원들의 이익이 일정 수준을 넘을 때 이를 환수하는 제도인데, 산정 기준을 두고 지자체와 조합 간의 시각차가 매우 큰 상황이에요.</p><p>조합 측은 지자체의 산정 방식이 <strong>주먹구구식</strong>이라고 강하게 비판하고 있어요. 단기간에 부담금이 수억 원대로 치솟은 이유를 명확히 설명하지 못한 채 고지서만 발송했다는 점이 갈등의 핵심이에요. 이는 단순히 금액의 문제를 넘어 행정 절차의 <strong>투명성</strong>과 신뢰성에 대한 의문으로 이어지고 있어요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">우편함에 꽂힌 175억 원, 행정의 민낯</h3>  <p>더욱 논란이 되는 지점은 고지서 전달 방식이에요. 무려 <span class="highlight">175억 원</span>에 달하는 거액의 부담금 고지서가 조합 측과의 충분한 소통이나 설명 없이 우편함에 덜렁 꽂혀 있었다는 사실이 알려지며 큰 충격을 주고 있어요. 이는 행정 편의주의적 태도라는 비판을 피하기 어려워 보여요.</p><p>이러한 일방적인 통보 방식은 향후 <strong>법적 분쟁</strong>의 빌미가 될 가능성이 커요. 고지서 수령 과정에서의 절차적 하자를 문제 삼아 조합이 소송을 제기할 경우, 해당 지자체는 행정적 책임을 면하기 어려울 것으로 보여요. 행정의 신뢰가 무너지면서 재건축 사업 전체가 <strong>표류</strong>할 위험도 배제할 수 없는 상황이에요.</p></div><div class="analysis-block">  <h3 class="analysis-sub">비강남권까지 덮친 재초환의 그림자</h3>  <p>이번 재초환 논란은 강남권에 국한되지 않아요. 전국 <span class="highlight">53곳</span>의 재건축 단지를 전수 조사한 결과, 비강남권 단지가 절반을 넘어선 것으로 확인됐어요. 한강벨트와 외곽 지역까지 재초환의 영향권에 들면서, 부동산 시장 전반에 <strong>불확실성</strong>이 커지고 있는 모습이에요.</p><p>외곽 지역 조합원들은 강남권과 비교해 상대적으로 자금 여력이 부족한 경우가 많아, 이번 부담금 급등이 생계에 직접적인 타격을 줄 수 있다고 호소해요. 재건축 사업이 자산 가치를 높이는 기회가 아니라, 오히려 <strong>부담금</strong> 폭탄으로 돌아오는 상황에 직면하며 시장의 긴장감은 최고조에 달하고 있어요.</p></div>
+      <div class="quote-box">  <span class="quote-label">💡 모찌의 핵심 통찰 · INSIGHT</span>  <p class="quote-text">행정의 투명성이 결여된 일방적인 고지서 발송은 조합원들의 신뢰를 잃는 것은 물론, 장기적인 법적 분쟁을 초래할 수 있는 위험한 행정 사례로 남을 수 있어요.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">3</span>
+          <h2 class="section-title">기회 vs 리스크 (수혜 · 피해 분석)</h2>
+        </div>
+        <span class="type-badge insight">INSIGHT · 모찌의 분석</span>
+      </div>
+      <div class="impact-box pos">
+        <div class="impact-title">🟢 기회 · 수혜 요인</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">지자체의 행정 개선 기대</span>  이번 논란을 계기로 지자체가 <strong>부담금 산정 내역</strong>을 투명하게 공개하고, 조합과의 소통을 강화하는 방향으로 행정 시스템이 개선될 가능성이 있어요.</li><li class="impact-point">  <span class="impact-point-title">제도 보완 및 감경 검토</span>  서초구 등 일부 지자체에서 <strong>부담금 추가 감경</strong>을 검토하는 움직임이 나타나고 있어, 향후 제도적 완화나 합리적 조정이 이루어질 기회가 생길 수 있어요.</li></ul>
+      </div>
+      <div class="impact-box neg">
+        <div class="impact-title">🔴 리스크 · 주의점</div>
+        <ul class="impact-cards"><li class="impact-point">  <span class="impact-point-title">재건축 사업의 장기 지연</span>  조합과 지자체 간의 갈등이 소송으로 번질 경우, 재건축 사업이 <strong>무기한 중단</strong>되거나 지연되면서 조합원들의 금융 비용 부담이 가중될 위험이 있어요.</li><li class="impact-point">  <span class="impact-point-title">부동산 시장 심리 위축</span>  비강남권까지 확산된 재초환 부담금 공포는 재건축 시장 전반의 <strong>투자 심리</strong>를 위축시켜, 주택 공급 활성화라는 정책 목표를 저해할 수 있어요.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">4</span>
+          <h2 class="section-title">앞으로 주목할 관전 포인트 (1~3개월)</h2>
+        </div>
+        <span class="type-badge outlook">OUTLOOK · 관전 포인트</span>
+      </div>
+      <div class="watch-list"><div class="watch-item">  <span class="watch-badge">📅 1~3개월 내 소송 추이</span>  <p class="watch-desc">조합 측의 <strong>행정소송</strong> 제기 여부와 그에 따른 법원의 판단이 재초환 제도의 존폐나 수정 방향을 결정짓는 핵심 변수가 될 거예요.</p></div><div class="watch-item">  <span class="watch-badge">📊 지자체 부담금 재산정</span>  <p class="watch-desc">논란이 된 <span class="highlight">175억 원</span> 고지서에 대해 지자체가 산정 근거를 재검토하거나 수정안을 제시할지 여부를 면밀히 지켜봐야 해요.</p></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">5</span>
+          <h2 class="section-title">독자 실전 체크리스트</h2>
+        </div>
+      </div>
+      <ul class="checklist"><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">지자체 정보공개청구 실행</span>    <span class="check-how">정부24 또는 해당 구청 홈페이지를 통해 재건축 부담금 산정 근거 자료를 정보공개청구하여 구체적인 계산식을 확인하세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">조합 내 법률 자문 확인</span>    <span class="check-how">현재 소속된 재건축 조합이 대응 중인 법률 자문 내용을 공유받고, 이의신청 절차에 필요한 증빙 서류를 미리 준비해 두세요.</span>  </div></li><li class="check-item" onclick="toggleCheck(this)">  <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement);" />  <div class="check-body">    <span class="check-title">부동산 전문 카페 모니터링</span>    <span class="check-how">네이버 부동산 카페 등에서 동일 단지 조합원들의 대응 상황을 실시간으로 확인하며 집단 대응 여부를 파악하세요.</span>  </div></li></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-num">6</span>
+          <h2 class="section-title">모찌의 쉬운 용어 사전</h2>
+        </div>
+      </div>
+      <div class="term-card">  <div class="term-name">① 재건축초과이익환수제 (재초환)</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>재건축 사업으로 조합원이 얻은 이익이 인근 집값 상승분 등을 제외하고 평균 3천만 원을 넘을 경우, 그 초과액의 최대 50%를 국가가 환수하는 제도예요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>재건축으로 아파트 가격이 5억 원 올랐는데, 주변 집값 상승분 2억 원을 뺀 나머지 3억 원 중 일부를 세금처럼 국가에 내는 상황이라고 이해하면 쉬워요.</div></div><div class="term-card">  <div class="term-name">② 정보공개청구</div>  <div class="term-def"><span class="term-badge">📖 정확한 뜻</span>공공기관이 보유한 정보를 국민이 공개해달라고 요구할 수 있는 권리예요. 행정 기관의 결정 과정이 궁금할 때 이를 통해 근거 서류를 받아볼 수 있어요.</div>  <div class="term-example"><span class="term-badge">🐶 모찌의 쉬운 예시</span>구청에서 갑자기 부담금을 많이 부과했을 때, 어떤 기준으로 금액을 산정했는지 구체적인 계산 근거를 알려달라고 공식적으로 요청하는 절차예요.</div></div>
+    </section>
+
+    <div class="source-bar">  <span>📅 발행일: <strong>2027.01.01</strong></span>  <span>📰 출처: <strong>매일경제</strong></span></div>
+
+    <div class="verify-box">
+      <div class="verify-title">🐾 모찌의 3단계 검증 원칙</div>
+      <ul class="verify-list">
+        <li>① <strong>확인된 사실만 표기</strong> — 원문에서 검증된 수치·주체·일정만 [FACT]로 담아요.</li>
+        <li>② <strong>해석은 분리 표시</strong> — 산업 맥락·기대감·전망은 [INSIGHT]·[OUTLOOK]으로 구분해요.</li>
+        <li>③ <strong>근거 부족 정보 제외</strong> — 출처 불명의 수치나 무관한 타 이슈는 과감히 제외해요.</li>
+      </ul>
+    </div>
+
+    <div class="footer-card">
+      <div class="footer-cta">오늘 리포트가 도움이 되셨나요?<br>매일 아침·저녁 1분 경제 브리핑도 놓치지 마세요! 🐶✨</div>
+      <div class="cta-group">
+        <a class="btn-archive" href="../index.html">📚 다른 모찌 리포트 더 보기 (아카이브 이동)</a>
+        <a class="btn-insta" href="https://instagram.com/mochi_briefing" target="_blank" rel="noopener">🐶 @mochi_briefing 인스타그램으로 돌아가기</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      ※ 본 리포트는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.<br>
+      최종 투자 판단과 책임은 본인에게 있어요! 🐾
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(item) {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (event && event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      item.classList.toggle('checked', checkbox.checked);
+    }
+  </script>
+</body>
+</html>
