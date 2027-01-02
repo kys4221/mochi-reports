@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T21:15:02+09:00",
+  "updated_at": "2027-01-02T09:15:02+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 테슬라 새해 첫날 차값 17",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-pm-1.html"
+      "title": "1️⃣ 김밥 4천원 임박 비상",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-1.html"
     },
     {
-      "title": "2️⃣ 경기도 재초환 부담금 8천만",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-pm-2.html"
+      "title": "2️⃣ 서울 전셋값 상승 멈춤",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -311,6 +311,27 @@
         {
           "title": "2️⃣ 경기도 재초환 부담금 8천만",
           "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-01-pm-2.html"
+        }
+      ]
+    },
+    "2027-01-02-am": {
+      "label": "1월 2일 오전 브리핑",
+      "keywords": [
+        "5.4%",
+        "김밥",
+        "칼국수",
+        "외식물가",
+        "4천원"
+      ],
+      "public_reply": "댓글 감사해요! 2일 오전 브리핑(김밥 4천원 임박 비상·서울 전셋값 상승 멈춤) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 김밥 4천원 임박 비상",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-1.html"
+        },
+        {
+          "title": "2️⃣ 서울 전셋값 상승 멈춤",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
         }
       ]
     }
