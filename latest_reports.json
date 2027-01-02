@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T10:13:42+09:00",
+  "updated_at": "2027-01-02T21:15:02+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 전기차 세제 혜택 193만원",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-1.html"
+      "title": "1️⃣ 수익률 4000% 넘은 ET",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-pm-1.html"
     },
     {
-      "title": "2️⃣ 미국 AI 해킹 5개주 비상",
-      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
+      "title": "2️⃣ 로봇 400대로 가사 데이터",
+      "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-pm-2.html"
     },
     {
       "title": "📂 지난 브리핑 모아보기",
@@ -332,6 +332,27 @@
         {
           "title": "2️⃣ 미국 AI 해킹 5개주 비상",
           "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
+        }
+      ]
+    },
+    "2027-01-02-pm": {
+      "label": "1월 2일 오후 브리핑",
+      "keywords": [
+        "4,000%",
+        "ETF",
+        "수익률",
+        "외국인",
+        "4000%"
+      ],
+      "public_reply": "댓글 감사해요! 2일 오후 브리핑(수익률 4000% 넘은 E·로봇 400대로 가사 데이) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "reports": [
+        {
+          "title": "1️⃣ 수익률 4000% 넘은 ET",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-pm-1.html"
+        },
+        {
+          "title": "2️⃣ 로봇 400대로 가사 데이터",
+          "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-pm-2.html"
         }
       ]
     }
