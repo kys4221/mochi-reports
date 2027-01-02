@@ -1,16 +1,16 @@
 {
-  "updated_at": "2027-01-02T09:15:02+09:00",
+  "updated_at": "2027-01-02T10:13:42+09:00",
   "archive": {
     "title": "📂 지난 브리핑 모아보기",
     "url": "https://kys4221.github.io/mochi-reports/"
   },
   "reports": [
     {
-      "title": "1️⃣ 김밥 4천원 임박 비상",
+      "title": "1️⃣ 전기차 세제 혜택 193만원",
       "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-1.html"
     },
     {
-      "title": "2️⃣ 서울 전셋값 상승 멈춤",
+      "title": "2️⃣ 미국 AI 해킹 5개주 비상",
       "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
     },
     {
@@ -317,20 +317,20 @@
     "2027-01-02-am": {
       "label": "1월 2일 오전 브리핑",
       "keywords": [
-        "5.4%",
-        "김밥",
-        "칼국수",
-        "외식물가",
-        "4천원"
+        "193만",
+        "친환경차",
+        "세제혜택",
+        "전기차",
+        "세제"
       ],
-      "public_reply": "댓글 감사해요! 2일 오전 브리핑(김밥 4천원 임박 비상·서울 전셋값 상승 멈춤) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
+      "public_reply": "댓글 감사해요! 2일 오전 브리핑(전기차 세제 혜택 193만·미국 AI 해킹 5개주 비) 심층 리포트는 프로필 링크 맨 위에 올려뒀어요 ✨",
       "reports": [
         {
-          "title": "1️⃣ 김밥 4천원 임박 비상",
+          "title": "1️⃣ 전기차 세제 혜택 193만원",
           "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-1.html"
         },
         {
-          "title": "2️⃣ 서울 전셋값 상승 멈춤",
+          "title": "2️⃣ 미국 AI 해킹 5개주 비상",
           "url": "https://kys4221.github.io/mochi-reports/reports/2027-01-02-am-2.html"
         }
       ]
